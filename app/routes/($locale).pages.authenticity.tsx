@@ -38,6 +38,12 @@ interface Step {
   bodyHtml: string;
 }
 
+/** Steps whose photo is a free stock photo (Pexels) in Shopify Files. */
+const STEP_PHOTO: Record<number, string> = {
+  4: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-about-check.jpg?width=900',
+  6: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-authn-step-6.jpg?width=900',
+};
+
 function StepPhoto({slot, src}: {slot: string; src: string}) {
   return (
     <div className="authn-photo" data-slot={slot}>
@@ -152,7 +158,7 @@ export default function AuthenticityPage() {
                 dangerouslySetInnerHTML={{__html: step.bodyHtml}}
               />
             </div>
-            <StepPhoto slot={step.slot} src={`/authn-step-${step.n}.jpg`} />
+            <StepPhoto slot={step.slot} src={STEP_PHOTO[step.n] ?? `/authn-step-${step.n}.jpg`} />
           </section>
         ))}
       </div>

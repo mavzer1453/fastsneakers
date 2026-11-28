@@ -11,17 +11,38 @@ import {useTranslate} from '~/lib/useTranslate';
  * product rails and the "Loved by our customers" band, and reuses the
  * product rails' scroller (ProductsRail) so it swipes and pages the same way.
  *
- * Files live in `public/videos/`: `<id>.mp4` is 404x720 H.264 with no audio
- * track (they only ever play muted), CRF 28 and `+faststart` so playback
- * starts from the first bytes — 0.4–1.1 MB each; `<id>.jpg` is the poster
- * (frame at 0.6 s).
- *   ffmpeg -i in.mp4 -an -vf "scale=-2:720:flags=lanczos,format=yuv420p" \
- *     -c:v libx264 -preset slow -crf 28 -movflags +faststart out.mp4
+ * The clips are free stock footage from Pexels (free for commercial use, no
+ * attribution needed), uploaded to Shopify Files and served from Shopify's
+ * video CDN in 720p; the poster is Shopify's preview frame. They are mood
+ * clips only — never presented as our team or our customers.
  *
  * Nothing is downloaded until the section is ~300px from the viewport — not
  * even the posters — and a clip only plays while at least half of it is on
  * screen. With reduced motion the posters stay still.
  */
+const MEDIA: Record<string, {src: string; poster: string}> = {
+  'travis-staff-pick': {
+    src: 'https://cdn.shopify.com/videos/c/vp/3d1604b6faba46478404f2271beb91e6/3d1604b6faba46478404f2271beb91e6.HD-720p-1.6Mbps-103127326.mp4',
+    poster: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/preview_images/3d1604b6faba46478404f2271beb91e6.thumbnail.0000000000.jpg?width=404',
+  },
+  'essentials-cream': {
+    src: 'https://cdn.shopify.com/videos/c/vp/8cd940693e0047dc86aed622e0f727d8/8cd940693e0047dc86aed622e0f727d8.HD-720p-1.6Mbps-103127323.mp4',
+    poster: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/preview_images/8cd940693e0047dc86aed622e0f727d8.thumbnail.0000000000.jpg?width=404',
+  },
+  'sneaker-rotation': {
+    src: 'https://cdn.shopify.com/videos/c/vp/80d45c0ad657447bb84f506fbed5b423/80d45c0ad657447bb84f506fbed5b423.HD-720p-1.6Mbps-103127461.mp4',
+    poster: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/preview_images/80d45c0ad657447bb84f506fbed5b423.thumbnail.0000000000.jpg?width=404',
+  },
+  'essentials-duo': {
+    src: 'https://cdn.shopify.com/videos/c/vp/8aaa8f3afb754fae969b671aa0614593/8aaa8f3afb754fae969b671aa0614593.HD-720p-1.6Mbps-103127324.mp4',
+    poster: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/preview_images/8aaa8f3afb754fae969b671aa0614593.thumbnail.0000000000.jpg?width=404',
+  },
+  'orders-on-the-way': {
+    src: 'https://cdn.shopify.com/videos/c/vp/9a0b7799fc754aa2bad1ea34d2acc31a/9a0b7799fc754aa2bad1ea34d2acc31a.HD-720p-1.6Mbps-103127327.mp4',
+    poster: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/preview_images/9a0b7799fc754aa2bad1ea34d2acc31a.thumbnail.0000000000.jpg?width=404',
+  },
+};
+
 const VIDEOS: Array<{id: string; label: string; to: string}> = [
   {
     id: 'travis-staff-pick',
@@ -31,11 +52,7 @@ const VIDEOS: Array<{id: string; label: string; to: string}> = [
   {id: 'essentials-cream', label: 'Essentials', to: '/collections/essentials'},
   {id: 'sneaker-rotation', label: 'Sneakers', to: '/collections/sneakers'},
   {id: 'essentials-duo', label: 'Essentials', to: '/collections/essentials'},
-  {
-    id: 'orders-on-the-way',
-    label: 'Travis Scott',
-    to: '/collections/travis-scott',
-  },
+  {id: 'orders-on-the-way', label: 'Sneakers', to: '/collections/sneakers'},
 ];
 
 export function ShopVideos() {
@@ -123,8 +140,8 @@ function ShopVideoCard({
       <video
         ref={ref}
         className="shop-video-media"
-        src={armed ? `/videos/${id}.mp4` : undefined}
-        poster={armed ? `/videos/${id}.jpg` : undefined}
+        src={armed ? MEDIA[id]?.src : undefined}
+        poster={armed ? MEDIA[id]?.poster : undefined}
         muted
         loop
         playsInline

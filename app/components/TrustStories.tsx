@@ -26,11 +26,11 @@ import {useTranslate} from '~/lib/useTranslate';
  *
  * Every line in the stories restates what the About page and the Shopify
  * refund / shipping policies already say — change the policy first, then
- * this copy (and its translations). About us (3 slides) uses the owner's own
- * photos in `public/stories/about-*.jpg`, including the team photo; Returns
- * (3 slides) is text only, on the brand background. The circle thumbnails are 192px squares in
- * `public/stories/` (plain JPEG on purpose — Shopify's image service
- * re-encodes modern formats served from `public/`).
+ * this copy (and its translations). About us (3 slides) uses free stock
+ * photos (Pexels) from Shopify Files — sneakers and details, no people
+ * presented as our team; Returns
+ * (3 slides) is text only, on the brand background. The circle thumbnails are 192px squares (Returns from
+ * `public/stories/`, the others cropped by Shopify's image CDN).
  */
 type StoryId = 'about' | 'returns';
 
@@ -39,12 +39,12 @@ const CIRCLES: Array<{label: string; to: string; image: string; story?: StoryId}
     {
       label: 'Authenticity',
       to: '/pages/authenticity',
-      image: '/stories/story-authenticity.jpg',
+      image: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-about-check.jpg?width=192&height=192&crop=center',
     },
     {
       label: 'About us',
       to: '/pages/about',
-      image: '/stories/story-about.jpg',
+      image: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-story-about.jpg?width=192&height=192&crop=center',
       story: 'about',
     },
     {
@@ -65,7 +65,7 @@ const LABELS: Record<StoryId, string> = {about: 'About us', returns: 'Returns'};
  * {name} shop name, {days} return window, {email} the support address
  * (rendered as a mailto link).
  *
- * About us: photo slides (the owner's photos, shown whole). Returns: text
+ * About us: photo slides (free stock photos, shown whole). Returns: text
  * slides on the brand background — no photos, just the policy, laid out to
  * be read in a few seconds each.
  */
@@ -82,17 +82,17 @@ type SlideSource = {
 const SLIDES: Record<StoryId, SlideSource[]> = {
   about: [
     {
-      image: '/stories/about-team.jpg',
+      image: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-about-team.jpg?width=900',
       tag: 'Who we are',
       text: 'Hey, we’re {name} — a team of sneaker and streetwear fans who built the store we always wanted to shop at ourselves.',
     },
     {
-      image: '/stories/about-check.jpg',
+      image: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-about-check.jpg?width=900',
       tag: '100% authentic',
       text: 'Every item is checked piece by piece before it ships — 100% authentic. If we wouldn’t wear it ourselves, it doesn’t go on the site.',
     },
     {
-      image: '/stories/about-worn.jpg',
+      image: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-about-worn.jpg?width=900',
       tag: 'Talk to us',
       text: 'Got a question about a size or an order? Just email {email} — a real person gets back to you within 1–5 business days.',
       cta: {label: 'More about us', to: '/pages/about'},
