@@ -88,7 +88,7 @@ export function LocaleMenu({
           variant === 'pill' ? (
             <span className="country-selector-bowl has-code" aria-hidden="true">
               <span className="country-selector-flag-emoji">
-                {currentLanguage.flag}
+                {currentLanguage.code}
               </span>
               <span className="country-selector-lang-code">
                 {currentCurrency.symbol}
@@ -96,7 +96,7 @@ export function LocaleMenu({
             </span>
           ) : (
             <span className="country-selector-bowl" aria-hidden="true">
-              {currentLanguage.flag}
+              {currentLanguage.code}
             </span>
           )
         }

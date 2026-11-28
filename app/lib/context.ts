@@ -2,7 +2,7 @@ import {createHydrogenContext} from '@shopify/hydrogen';
 import {AppSession} from '~/lib/session';
 import {CART_QUERY_FRAGMENT} from '~/lib/fragments';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
-import {getLocaleFromRequest} from '~/lib/i18n';
+import {buyerCountryFor, getLocaleFromRequest} from '~/lib/i18n';
 
 // Define the additional context object
 const additionalContext = {
@@ -68,7 +68,12 @@ export async function createHydrogenRouterContext(
       // country from the active locale keeps cart, checkout and page prices in
       // one currency. `CountrySelector` overwrites it when the shopper picks a
       // different market.
-      buyerIdentity: {countryCode: i18n.country},
+      buyerIdentity: {
+        countryCode: buyerCountryFor(
+          i18n.country,
+          request.headers.get('oxygen-buyer-country'),
+        ) as typeof i18n.country,
+      },
     },
     additionalContext,
   );

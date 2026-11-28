@@ -198,6 +198,25 @@ const COUNTRY_LANGUAGE_OVERRIDES: Record<string, LanguageOption['code']> = {
 };
 
 /**
+ * The country the cart and checkout should use. Every euro locale shares one
+ * URL country (English/EUR is "NL"), but a shopper in Belgium must reach the
+ * checkout as a Belgian buyer — otherwise Belgian payment methods such as
+ * Bancontact are hidden and Dutch ones are offered instead. Prices do not
+ * change: every eurozone country is in the same EUR market. Outside the
+ * eurozone, or with no geo header, the locale's own country is used.
+ */
+export function buyerCountryFor(
+  localeCountry: string,
+  geoCountry: string | null | undefined,
+): string {
+  const euro = (c: string) =>
+    EUROZONE_COUNTRIES.includes(c as (typeof EUROZONE_COUNTRIES)[number]);
+  const geo = geoCountry?.toUpperCase();
+  if (geo && euro(localeCountry) && euro(geo)) return geo;
+  return localeCountry;
+}
+
+/**
  * Resolves a visitor's ISO country code (from Oxygen's `oxygen-buyer-country`
  * header) to one of our supported locales, or `null` if the country isn't
  * one we have a currency for — callers should treat `null` as "no opinion,

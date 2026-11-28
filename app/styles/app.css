@@ -14941,3 +14941,12 @@ button.mobile-menu-crumb-btn:focus-visible {
   font-weight: 700;
   color: #ff8a5c;
 }
+
+/* The header shows the language code (EN, DE, …) instead of a flag emoji:
+   Windows renders flag emojis as letters, so 🇬🇧 looked like a country ("GB"). */
+.locale-menu.is-flag .country-selector-bowl,
+.locale-menu .country-selector-flag-emoji {
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}

@@ -14,6 +14,7 @@ import {
 } from 'react-router';
 import type {Route} from './+types/root';
 import {HEADER_QUERY} from '~/lib/fragments';
+import {buyerCountryFor} from '~/lib/i18n';
 import {getWishlistIds} from '~/lib/wishlist';
 import {loadLiveActivity} from '~/lib/liveActivity.server';
 import {SHOP} from '~/data/shop';
@@ -200,7 +201,13 @@ function loadDeferredData({context, request}: Route.LoaderArgs) {
   const isCrawler = isbot(request.headers.get('user-agent'));
 
   return {
-    cart: cartInLocaleCurrency(cart, storefront.i18n.country),
+    cart: cartInLocaleCurrency(
+      cart,
+      buyerCountryFor(
+        storefront.i18n.country,
+        request.headers.get('oxygen-buyer-country'),
+      ) as typeof storefront.i18n.country,
+    ),
     isLoggedIn: customerAccount.isLoggedIn(),
     // Real recent orders (or, failing that, the real bestseller ranking)
     // for the live-activity popup. Streamed, cached and never rejecting —
