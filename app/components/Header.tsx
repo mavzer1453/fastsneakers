@@ -245,6 +245,13 @@ export function Header({
     let lastY = window.scrollY;
     let hidden = false;
     let ticking = false;
+    // Sticky side panels sit just below the visible header.
+    const syncHeight = () =>
+      root.style.setProperty('--header-total', `${header.offsetHeight}px`);
+    syncHeight();
+    const sizeObserver =
+      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(syncHeight);
+    sizeObserver?.observe(header);
     const setHidden = (value: boolean) => {
       if (value === hidden) return;
       hidden = value;
@@ -271,6 +278,7 @@ export function Header({
     window.addEventListener('scroll', onScroll, {passive: true});
     return () => {
       window.removeEventListener('scroll', onScroll);
+      sizeObserver?.disconnect();
       root.classList.remove('header-hidden');
     };
   }, []);

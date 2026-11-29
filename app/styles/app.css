@@ -14962,6 +14962,14 @@ button.mobile-menu-crumb-btn:focus-visible {
 .header.is-hidden {
   transform: translateY(-100%);
 }
+@media (min-width: 60em) {
+  .category-nav,
+  .filters-panel,
+  .product-main,
+  .cart-page .cart-summary-page {
+    top: calc(var(--header-total, 5rem) + 1rem);
+  }
+}
 .category-nav,
 .filters-panel,
 .product-main,
