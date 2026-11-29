@@ -135,7 +135,9 @@ export async function loader(args: Route.LoaderArgs) {
     publicAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
     customerAccessToken,
     tiktokPixelId: env.PUBLIC_TIKTOK_PIXEL_ID,
-    metaPixelId: env.PUBLIC_META_PIXEL_ID,
+    // Fast Sneakers' own Meta pixel (created with the Facebook & Instagram
+    // channel, 29 Nov 2026). A pixel ID is public; the env var can override it.
+    metaPixelId: env.PUBLIC_META_PIXEL_ID || '1568193131738937',
     ga4MeasurementId: env.PUBLIC_GA4_MEASUREMENT_ID,
     // Google Ads tag for this store's own Ads account. No fallback: an ID
     // here would send this shop's conversions to another account. Set
