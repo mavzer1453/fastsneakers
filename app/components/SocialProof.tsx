@@ -170,8 +170,8 @@ export function CustomerLove() {
 }
 
 /** Instagram feed carousel — the shop's own posts, linking to the profile. */
-const INSTAGRAM_URL = 'https://www.instagram.com/fastsneakers/';
-const INSTAGRAM_HANDLE = '@fastsneakers';
+const INSTAGRAM_URL = 'https://www.instagram.com/fastsneakers.official/';
+const INSTAGRAM_HANDLE = '@fastsneakers.official';
 /**
  * Off until Fast Sneakers has its own Instagram account: the photos in
  * public/ig/ are posts from the original store. Set the handle/URL above,
