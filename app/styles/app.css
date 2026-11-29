@@ -14950,3 +14950,36 @@ button.mobile-menu-crumb-btn:focus-visible {
   font-weight: 700;
   letter-spacing: .02em;
 }
+
+/* ------------------------------------------------------------------
+   Header hides while scrolling down and comes back on the way up
+   (see Header.tsx). Sticky side panels move up into the freed space.
+   ------------------------------------------------------------------ */
+.header {
+  transition: transform 0.28s ease;
+  will-change: transform;
+}
+.header.is-hidden {
+  transform: translateY(-100%);
+}
+.category-nav,
+.filters-panel,
+.product-main,
+.cart-page .cart-summary-page {
+  transition: top 0.28s ease;
+}
+html.header-hidden .category-nav,
+html.header-hidden .filters-panel,
+html.header-hidden .product-main,
+html.header-hidden .cart-page .cart-summary-page {
+  top: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .category-nav,
+  .filters-panel,
+  .product-main,
+  .cart-page .cart-summary-page {
+    transition: none;
+  }
+}

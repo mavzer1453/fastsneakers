@@ -233,6 +233,48 @@ export function Header({
     return () => observer.disconnect();
   }, []);
 
+  // Hide on scroll down, show on scroll up. The header slides away with a
+  // transform, which never changes the document height, so there is nothing
+  // for the scroll position to oscillate around. It always shows near the
+  // top of the page, and stays while something inside it is open or focused
+  // (a menu, the search field, the language picker).
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    let lastY = window.scrollY;
+    let hidden = false;
+    let ticking = false;
+    const setHidden = (value: boolean) => {
+      if (value === hidden) return;
+      hidden = value;
+      header.classList.toggle('is-hidden', value);
+      root.classList.toggle('header-hidden', value);
+    };
+    const busy = () =>
+      header.contains(document.activeElement) ||
+      header.querySelector('details[open]') !== null;
+    const update = () => {
+      ticking = false;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastY;
+      if (y < header.offsetHeight + 40 || busy()) setHidden(false);
+      else if (delta > 6) setHidden(true);
+      else if (delta < -6) setHidden(false);
+      if (Math.abs(delta) > 6 || y < 40) lastY = y;
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      root.classList.remove('header-hidden');
+    };
+  }, []);
+
   return (
     <>
       <AnnouncementBar />
