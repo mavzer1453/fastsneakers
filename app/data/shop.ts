@@ -102,7 +102,9 @@ export const SHOP: ShopConfig = {
   // so the footer labels this one value "Company registration / VAT".
   vatId: 'BE 1012.722.956',
   registrationId: 'KBO 1012.722.956',
-  socials: [], // PLACEHOLDER — [{label: 'Instagram', href: 'https://instagram.com/fastsneakers'}]
+  socials: [
+    {label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596734144699'},
+  ],
   supportHours: 'Mon–Fri, 09:00–17:00 (CET)',
   responseTime: 'We reply within 1–5 business days',
   // Shipping is free on EVERY order, worldwide — amount 0 means no
