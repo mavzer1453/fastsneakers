@@ -103,7 +103,7 @@ export const SHOP: ShopConfig = {
   vatId: 'BE 1012.722.956',
   registrationId: 'KBO 1012.722.956',
   socials: [
-    {label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596734144699'},
+    {label: 'Facebook', href: 'https://www.facebook.com/fastsneakers.shop'},
   ],
   supportHours: 'Mon–Fri, 09:00–17:00 (CET)',
   responseTime: 'We reply within 1–5 business days',
