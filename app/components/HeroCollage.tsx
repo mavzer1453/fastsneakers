@@ -17,7 +17,7 @@ import {useTranslate} from '~/lib/useTranslate';
 export type HeroPrice = {amount: string; currencyCode: string};
 
 /** Which face the lead deals slide wears, or null for no lead slide. */
-export type HeroLead = 'black-friday' | 'sale' | null;
+export type HeroLead = 'black-friday' | 'sale' | 'brand' | null;
 
 const SWIPE_THRESHOLD = 45;
 /** Trackpad travel, in wheel pixels, that counts as one deliberate swipe. */
@@ -278,11 +278,15 @@ export function HeroCollage({
             >
               {slides.map((slide, position) =>
                 slide.kind === 'black-friday' ? (
-                  <BlackFridaySlide
-                    key="black-friday"
-                    eager={position === 0}
-                    event={lead === 'black-friday'}
-                  />
+                  lead === 'brand' ? (
+                    <BrandLeadSlide key="brand" eager={position === 0} />
+                  ) : (
+                    <BlackFridaySlide
+                      key="black-friday"
+                      eager={position === 0}
+                      event={lead === 'black-friday'}
+                    />
+                  )
                 ) : slide.kind === 'video' ? (
                   <HeroVideo
                     key="video"
@@ -340,7 +344,9 @@ export function HeroCollage({
                   ? t('Clip')
                   : lead === 'black-friday'
                     ? t('Black Friday')
-                    : t('Sale')
+                    : lead === 'brand'
+                      ? 'Fast Sneakers'
+                      : t('Sale')
             }
             className={`hero-show-dot${dot === index ? ' is-on' : ''}`}
             onClick={() => setIndex(dot)}
@@ -671,6 +677,56 @@ function BlackFridaySlide({eager, event}: {eager: boolean; event: boolean}) {
         </span>
         <span className="hero-show-cta">
           {t('Shop the deals')}
+          <span aria-hidden="true">→</span>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/**
+ * Lead slide outside any promotion: the same dark street shot as the Black
+ * Friday slide, with the brand and its standing promises instead of an offer.
+ * No badge, no percentage, no strikethrough language — nothing that implies a
+ * discount when there is none.
+ */
+function BrandLeadSlide({eager}: {eager: boolean}) {
+  const t = useTranslate();
+  const localize = useLocalizedHref();
+
+  return (
+    <Link
+      className="hero-show-cell is-bf"
+      to={localize('/collections/bestsellers')}
+      prefetch="intent"
+    >
+      <img
+        className="bf-slide-photo"
+        src={BLACK_FRIDAY_IMAGE}
+        width={900}
+        height={1200}
+        alt=""
+        loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={eager ? 'high' : 'auto'}
+        decoding={eager ? 'sync' : 'async'}
+        draggable={false}
+      />
+      <span className="bf-slide-shade" aria-hidden="true" />
+      <span className="bf-slide-copy">
+        <span className="bf-slide-eyebrow">
+          {t('Sneakers · Streetwear · Essentials')}
+        </span>
+        <span className="bf-slide-title">
+          Fast<span>Sneakers</span>
+        </span>
+        <span className="bf-slide-sub">
+          {t('Free shipping')} <em>{t('worldwide')}</em>
+        </span>
+        <span className="bf-slide-note">
+          {t('14-day returns · tracked delivery · personal help')}
+        </span>
+        <span className="hero-show-cta">
+          {t('Shop bestsellers')}
           <span aria-hidden="true">→</span>
         </span>
       </span>

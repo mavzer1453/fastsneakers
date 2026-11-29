@@ -643,7 +643,7 @@ export default function Homepage() {
     ? ('black-friday' as const)
     : DEALS_LIVE
       ? ('sale' as const)
-      : null;
+      : ('brand' as const);
   return (
     <div className="home">
       {/* The page's one H1, for search engines and screen readers; the
