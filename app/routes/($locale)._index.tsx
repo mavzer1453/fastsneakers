@@ -94,7 +94,7 @@ export const meta: Route.MetaFunction = ({matches, location}) => {
     {
       title: `${SHOP.name} — Streetwear, Sneakers & Essentials`,
       titleTemplate: '%s',
-      description: `Curated streetwear and sneakers — limited drops and everyday staples, sourced from partners. Free shipping on every order, tracked delivery and ${SHOP.returnDays}-day returns.`,
+      description: `Sneakers, Fear of God Essentials, Travis Scott, New Balance and streetwear at ${SHOP.name}. Free tracked shipping worldwide, ${SHOP.returnDays}-day returns and personal help.`,
       jsonLd: jsonLd as never,
     },
   );
@@ -646,6 +646,12 @@ export default function Homepage() {
       : null;
   return (
     <div className="home">
+      {/* The page's one H1, for search engines and screen readers; the
+          visual hero carries the same message in its own design. */}
+      <h1 className="sr-only">
+        {SHOP.name}: sneakers, Fear of God Essentials &amp; streetwear — free
+        tracked shipping worldwide
+      </h1>
       {/* Sales-first order: banner → category routes → proven bestsellers
           → price urgency (deals) → freshness → budget row → brand story →
           trust layer. Money pages up top, reassurance below. */}

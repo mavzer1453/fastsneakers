@@ -1,6 +1,6 @@
 import {getSeoMeta, type SeoConfig} from '@shopify/hydrogen';
 import {SHOP} from '~/data/shop';
-import {SUPPORTED_LOCALES} from '~/lib/i18n';
+import {LANGUAGES, SUPPORTED_LOCALES} from '~/lib/i18n';
 
 interface MetaMatch {
   id: string;
@@ -190,6 +190,7 @@ export function buildMeta(
 
   return [
     ...withCanonicalSearch,
+    ...(input.noindex ? [] : hreflangLinks(origin, pathname, search)),
     {property: 'og:type', content: input.ogType ?? 'website'},
     {property: 'og:site_name', content: SHOP.name},
     {
@@ -197,6 +198,30 @@ export function buildMeta(
       content: input.image ? 'summary_large_image' : 'summary',
     },
   ];
+}
+
+/**
+ * hreflang alternates: one URL per LANGUAGE (its EUR locale, the same URLs
+ * the sitemap advertises), plus x-default on the un-prefixed English page.
+ * Currency variants are not listed — they canonicalise onto these.
+ */
+function hreflangLinks(origin: string, pathname: string, search: string) {
+  if (!origin) return [];
+  const prefix = localePrefixOf(pathname);
+  const rest = pathname.slice(prefix.length) || '/';
+  const base = rest === '/' ? '' : rest;
+  const links = LANGUAGES.map((lang) => {
+    const locale = SUPPORTED_LOCALES.find(
+      (l) => l.language === lang.code && l.currency === 'EUR',
+    );
+    if (!locale) return null;
+    const href = origin + (locale.pathPrefix || '') + (base || (locale.pathPrefix ? '' : '/')) + search;
+    return {tagName: 'link', rel: 'alternate', hrefLang: lang.code.toLowerCase(), href};
+  }).filter(Boolean);
+  return [
+    ...links,
+    {tagName: 'link', rel: 'alternate', hrefLang: 'x-default', href: origin + (base || '/') + search},
+  ] as Array<{tagName: 'link'; rel: string; hrefLang: string; href: string}>;
 }
 
 function truncate(value: string | undefined, max: number): string | undefined {

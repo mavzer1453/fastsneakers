@@ -52,7 +52,7 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
   const title = collection?.title ?? 'Collection';
   const description =
     collection?.description ||
-    `Shop ${title} — sourced from partners, free tracked shipping and 14-day returns.`;
+    `Shop ${title} at Fast Sneakers. Free tracked shipping worldwide, 14-day returns and personal help with sizes and orders.`;
 
   // Collection pages compete for the head terms, so they get the same
   // structured-data treatment product pages have always had. See
