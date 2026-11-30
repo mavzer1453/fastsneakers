@@ -49,6 +49,21 @@ import {KlarnaLine} from '~/components/KlarnaLine';
 import {useTranslate} from '~/lib/useTranslate';
 import {listingCache, railCache} from '~/lib/cache';
 
+/**
+ * Countries named in the Offer's shippingDetails and return policy. Shipping
+ * is free worldwide; these are the markets the store actually sells into.
+ */
+const SHIPPING_COUNTRIES = [
+  'BE', 'NL', 'LU', 'FR', 'DE', 'AT', 'IT', 'ES', 'PT', 'IE', 'SE', 'DK',
+  'FI', 'PL', 'CZ', 'GB', 'CH', 'NO', 'US', 'CA', 'AU', 'TR',
+];
+
+/** A barcode is only a GTIN when it is 8, 12, 13 or 14 digits. */
+function gtinOf(barcode?: string | null): string | undefined {
+  const digits = (barcode ?? '').trim();
+  return /^(\d{8}|\d{12,14})$/.test(digits) ? digits : undefined;
+}
+
 export const meta: Route.MetaFunction = ({data, matches, location}) => {
   const product = data?.product;
   const variant = product?.selectedOrFirstAvailableVariant;
@@ -66,7 +81,9 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
           '@context': 'https://schema.org' as const,
           '@type': 'Product' as const,
           name: product.title,
-          description: description ?? undefined,
+          description:
+            description ||
+            `${product.title}. Free tracked shipping worldwide and ${SHOP.returnDays}-day returns at ${SHOP.name}.`,
           image: image ?? undefined,
           // The PRODUCT's brand — UGG, Nike, Supreme — never the store.
           // `product.vendor` is our own shop name on every imported product,
@@ -84,6 +101,9 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
               }
             : undefined,
           sku: variant?.sku ?? undefined,
+          // A real GTIN (EAN/UPC barcode) when the variant has one; never a
+          // made-up number.
+          ...(gtinOf(variant?.barcode) ? {gtin: gtinOf(variant?.barcode)} : {}),
           // Every listing is stated as "Brand new, unworn, in original
           // packaging" in the description and in the Merchant Center feed.
           itemCondition: 'https://schema.org/NewCondition' as const,
@@ -97,6 +117,51 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
                   : 'https://schema.org/OutOfStock',
                 itemCondition: 'https://schema.org/NewCondition' as const,
                 url: origin ? origin + location.pathname : undefined,
+                // Free tracked shipping worldwide, and the same handling and
+                // transit windows the shipping policy and FAQ state
+                // (SHOP.shipsWithin / SHOP.deliveryEstimate). Google asks for
+                // these on merchant listings (Search Console, 30 Nov 2026).
+                shippingDetails: {
+                  '@type': 'OfferShippingDetails' as const,
+                  shippingRate: {
+                    '@type': 'MonetaryAmount' as const,
+                    value: 0,
+                    currency: variant.price?.currencyCode,
+                  },
+                  shippingDestination: SHIPPING_COUNTRIES.map((country) => ({
+                    '@type': 'DefinedRegion' as const,
+                    addressCountry: country,
+                  })),
+                  deliveryTime: {
+                    '@type': 'ShippingDeliveryTime' as const,
+                    handlingTime: {
+                      '@type': 'QuantitativeValue' as const,
+                      minValue: 1,
+                      maxValue: 3,
+                      unitCode: 'DAY',
+                    },
+                    transitTime: {
+                      '@type': 'QuantitativeValue' as const,
+                      minValue: 5,
+                      maxValue: 15,
+                      unitCode: 'DAY',
+                    },
+                  },
+                },
+                // Same terms as the refund policy and the homepage
+                // OnlineStore graph: 14 days, by mail, return shipping paid
+                // by the customer.
+                hasMerchantReturnPolicy: {
+                  '@type': 'MerchantReturnPolicy' as const,
+                  applicableCountry: SHIPPING_COUNTRIES,
+                  returnPolicyCategory:
+                    'https://schema.org/MerchantReturnFiniteReturnWindow',
+                  merchantReturnDays: SHOP.returnDays,
+                  returnMethod: 'https://schema.org/ReturnByMail',
+                  returnFees:
+                    'https://schema.org/ReturnFeesCustomerResponsibility',
+                  url: origin ? `${origin}/policies/refund-policy` : undefined,
+                },
               }
             : undefined,
         },
@@ -932,6 +997,7 @@ const PRODUCT_VARIANT_FRAGMENT = `#graphql
       value
     }
     sku
+    barcode
     title
     unitPrice {
       amount

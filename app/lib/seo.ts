@@ -244,10 +244,10 @@ function truncate(value: string | undefined, max: number): string | undefined {
  *   ItemList         — the products actually rendered, in display order.
  *   BreadcrumbList   — Home > Shop > {collection}, matching the product page.
  *
- * The ItemList carries `item` as a nested Product with an Offer rather than a
- * bare URL. Google accepts both; the nested form is what makes a listing
- * eligible for the merchant carousel treatment, and the price is already in
- * the payload so it costs nothing to include.
+ * The ItemList carries bare product URLs (Google's summary-page pattern).
+ * Nested Products with only a price were flagged by Search Console as
+ * incomplete product listings, so the full Product + Offer is left to the
+ * product page.
  *
  * Item URLs keep the page's own locale prefix, because that is the URL a
  * visitor on this page would actually follow. The prefix is taken from the
@@ -283,26 +283,16 @@ export function collectionJsonLd(input: {
     .filter((product) => product?.handle)
     .slice(0, input.limit ?? 24);
 
-  const itemList = listed.map((product, index) => {
-    const price = product.priceRange?.minVariantPrice;
-    return {
-      '@type': 'ListItem' as const,
-      position: index + 1,
-      item: {
-        '@type': 'Product' as const,
-        name: product.title ?? undefined,
-        url: `${origin}${prefix}/products/${product.handle}`,
-        image: product.featuredImage?.url ?? undefined,
-        offers: price?.amount
-          ? {
-              '@type': 'Offer' as const,
-              price: price.amount,
-              priceCurrency: price.currencyCode ?? undefined,
-            }
-          : undefined,
-      },
-    };
-  });
+  // Summary-page form: each entry is just the product's URL. A nested
+  // Product here was being read by Google as a full product listing and
+  // flagged for missing availability, shipping, returns and description
+  // (Search Console, 30 Nov 2026); the complete Product + Offer lives on the
+  // product page itself, where Google picks it up from these URLs.
+  const itemList = listed.map((product, index) => ({
+    '@type': 'ListItem' as const,
+    position: index + 1,
+    url: `${origin}${prefix}/products/${product.handle}`,
+  }));
 
   return [
     {
