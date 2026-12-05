@@ -447,7 +447,7 @@ function Result({d, onAgain, contactHref}: {d: TrackResult; onAgain: () => void;
         <div>
           <p className="VtNote__Title">A little note from our family</p>
           <p className="VtNote__Body">
-            Every order is checked by hand and packed with care by our small team. We hope it makes you smile. And if anything
+            Every order is prepared with care. We hope it makes you smile. And if anything
             isn’t perfect, just tell us. We’ll make it right, the way family does.
           </p>
           <p className="VtNote__Sign">With love, the {FAMILY} family</p>
@@ -646,7 +646,7 @@ export default function TrackOrderPage() {
               <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z" />
               <path d="m9 12 2.2 2.2L15.5 10" />
             </svg>
-            {t('100% authentic')}
+            {t('Brand new')}
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

@@ -136,14 +136,14 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
                     '@type': 'ShippingDeliveryTime' as const,
                     handlingTime: {
                       '@type': 'QuantitativeValue' as const,
-                      minValue: 1,
-                      maxValue: 3,
+                      minValue: 2,
+                      maxValue: 5,
                       unitCode: 'DAY',
                     },
                     transitTime: {
                       '@type': 'QuantitativeValue' as const,
-                      minValue: 5,
-                      maxValue: 15,
+                      minValue: 8,
+                      maxValue: 12,
                       unitCode: 'DAY',
                     },
                   },
@@ -617,7 +617,7 @@ export default function Product() {
             <div className="product-note-strip">
               <ShieldCheckIcon />
               <span>
-                {t('100% authentic — checked before it ships.')}
+                {t('Brand new and unworn — free tracked shipping.')}
               </span>
             </div>
 
@@ -644,7 +644,7 @@ export default function Product() {
                           )
                         : ''}{' '}
                       {t(
-                        '— a piece from the {name} collection, 100% authentic and checked before it ships.',
+                        '— a piece from the {name} collection, brand new and unworn.',
                       ).replace('{name}', SHOP.name)}
                     </p>
                   ) : null}
@@ -669,8 +669,8 @@ export default function Product() {
                       </div>
                     ) : null}
                     <div className="product-spec">
-                      <dt>{t('Authenticity')}</dt>
-                      <dd>{t('100% authentic, checked before shipping')}</dd>
+                      <dt>{t('Condition')}</dt>
+                      <dd>{t('Brand new and unworn')}</dd>
                     </div>
                     <div className="product-spec">
                       <dt>{t('Sizing')}</dt>
@@ -717,7 +717,7 @@ export default function Product() {
                   </div>
                   <div className="product-service-row">
                     <ShieldCheckIcon />
-                    <span>{t('100% authentic, checked before shipping')}</span>
+                    <span>{t('Brand new and unworn')}</span>
                   </div>
                 </div>
                 <div className="prose">
@@ -751,12 +751,12 @@ export default function Product() {
                 </div>
               </details>
               <details className="product-accordion">
-                <summary>{t('Authenticity')}</summary>
+                <summary>{t('Our promise')}</summary>
                 <div className="prose">
                   <p>
                     {t(SHOP.disclaimer)} {t('See')}{' '}
-                    <Link to={localize('/pages/authenticity')}>
-                      {t('how we check every item')}
+                    <Link to={localize('/pages/about')}>
+                      {t('more about us')}
                     </Link>
                     . {t('If anything about your order isn’t right, we’ll sort it — read our')}{' '}
                     <Link to={localize('/pages/faq')}>{t('FAQ')}</Link>{' '}

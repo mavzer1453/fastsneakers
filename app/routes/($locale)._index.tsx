@@ -1414,10 +1414,8 @@ function HelpAndPromise() {
     },
     {
       icon: <BsPatchCheck aria-hidden="true" />,
-      title: t('100% {i}authentic{/i}'),
-      body: `${t(SHOP.disclaimer)} ${t(
-        "If an item doesn't pass our check, it simply doesn't ship.",
-      )}`,
+      title: t('{i}Brand new{/i} & unworn'),
+      body: t(SHOP.disclaimer),
     },
   ];
   const questions = HOME_FAQ_QUESTIONS.map((question) =>

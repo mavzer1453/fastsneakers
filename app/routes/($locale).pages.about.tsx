@@ -57,7 +57,7 @@ export default function AboutPage() {
         <h2>{t('What we stand for')}</h2>
         <div className="about-values">
           <div className="about-value-card">
-            <h3>{t('100% authentic')}</h3>
+            <h3>{t('Brand new')}</h3>
             <p>
               {t(SHOP.disclaimer)}{' '}
               {t(
@@ -69,7 +69,7 @@ export default function AboutPage() {
             <h3>{t('A wide range, checked')}</h3>
             <p>
               {t(
-                'Thousands of sneakers, clothing and accessories from the brands that matter, from limited collabs to everyday staples. Every order is checked before it ships.',
+                'Thousands of sneakers, clothing and accessories from the brands that matter, from limited collabs to everyday staples. Every item is brand new and unworn.',
               )}
             </p>
           </div>
@@ -93,7 +93,7 @@ export default function AboutPage() {
         <div className="prose">
           <p>
             {t(
-              'Every piece has to pass three questions. Is it real — sourced from partners we trust and verified before it ships? Is it wanted — a piece people actually chase, or a staple they wear on repeat? And would we wear it ourselves? If the answer to any of them is no, we pass.',
+              'Every piece has to pass three questions. Does it fit the range — sourced from partners we trust? Is it wanted — a piece people actually chase, or a staple they wear on repeat? And would we wear it ourselves? If the answer to any of them is no, we pass.',
             )}
           </p>
         </div>
@@ -104,7 +104,7 @@ export default function AboutPage() {
         <div className="prose">
           <p>
             {t(
-              'Some items ship from our own stock in Belgium. The rest are held by our trusted European sourcing partners and ship once your order is confirmed. Either way, we handle your order, your questions and your return ourselves, and the same shipping and return policies apply.',
+              'Your order ships directly from our trusted sourcing partners once it is confirmed, always with free tracking. We handle your order, your questions and your return ourselves, and the same shipping and return policies apply.',
             )}
           </p>
           <p>
@@ -149,7 +149,7 @@ export default function AboutPage() {
         <h2>{t('Our promise')}</h2>
         <ul className="about-promise-list">
           <li>
-            {t('Every item 100% authentic, sourced from trusted partners')}
+            {t('Every item brand new, sourced from trusted partners')}
           </li>
           <li>{t('Free shipping on every order')}</li>
           <li>

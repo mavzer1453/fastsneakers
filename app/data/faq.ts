@@ -17,11 +17,6 @@ export interface FaqEntry {
 
 export const FAQ_ENTRIES: FaqEntry[] = [
   {
-    question: 'Are your products 100% authentic?',
-    answer:
-      "Yes — 100% authentic, guaranteed. {disclaimer} Every pair is inspected by hand — we go through the material, the box, the labels and tags, and the details and finishing. If an item doesn't pass that check, it simply doesn't ship. If anything about an item you received isn't right, contact us and we'll resolve it.",
-  },
-  {
     question: 'How does sizing work?',
     answer:
       'Apparel runs true to size with a relaxed streetwear cut — size down if you prefer a slimmer fit. Sneakers are listed in EU sizing. Our size guide has garment measurements, an EU–US–UK sneaker conversion table and tips for measuring at home.',

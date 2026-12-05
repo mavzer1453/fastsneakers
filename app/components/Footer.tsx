@@ -42,7 +42,6 @@ const SHOP_LINKS = [
 
 const ABOUT_LINKS = [
   {label: 'About us', to: '/pages/about'},
-  {label: 'Authenticity', to: '/pages/authenticity'},
   {label: 'Size guide', to: '/pages/size-guide'},
   {label: 'My account', to: '/account'},
   {label: 'Favorites', to: '/favorites'},
@@ -296,7 +295,7 @@ function PreFooter() {
           </h3>
           <p>
             {t(
-              '{name} is a curated destination for streetwear and sneakers — limited drops next to everyday staples, across sneakers, boots and slippers, t-shirts, hoodies and sweatshirts, jackets, pants and shorts, full sets and tracksuits, kids’ sizes and accessories. Every item is 100% authentic and checked before it ships.',
+              '{name} is a curated destination for streetwear and sneakers — limited drops next to everyday staples, across sneakers, boots and slippers, t-shirts, hoodies and sweatshirts, jackets, pants and shorts, full sets and tracksuits, kids’ sizes and accessories. Every item is brand new, with free tracked shipping.',
             ).replace('{name}', SHOP.name)}
           </p>
           <h3>{t('Sneakers for every rotation')}</h3>

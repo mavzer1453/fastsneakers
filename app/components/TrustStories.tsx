@@ -22,7 +22,7 @@ import {useTranslate} from '~/lib/useTranslate';
  * (StoryViewer) that walks through the answer with photos. They are still
  * real links to the About page and the refund policy, so they work before
  * hydration, with cmd/ctrl-click and for crawlers; a plain click opens the
- * story instead. "Authenticity" goes straight to its page.
+ * story instead. "Shipping" goes straight to its page.
  *
  * Every line in the stories restates what the About page and the Shopify
  * refund / shipping policies already say — change the policy first, then
@@ -37,8 +37,8 @@ type StoryId = 'about' | 'returns';
 const CIRCLES: Array<{label: string; to: string; image: string; story?: StoryId}> =
   [
     {
-      label: 'Authenticity',
-      to: '/pages/authenticity',
+      label: 'Shipping',
+      to: '/pages/shipping',
       image: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-about-check.jpg?width=192&height=192&crop=center',
     },
     {
@@ -88,8 +88,8 @@ const SLIDES: Record<StoryId, SlideSource[]> = {
     },
     {
       image: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-about-check.jpg?width=900',
-      tag: '100% authentic',
-      text: 'Every item is checked piece by piece before it ships — 100% authentic. If we wouldn’t wear it ourselves, it doesn’t go on the site.',
+      tag: 'Brand new',
+      text: 'Every item is brand new and unworn. If we wouldn’t wear it ourselves, it doesn’t go on the site.',
     },
     {
       image: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/fs-about-worn.jpg?width=900',

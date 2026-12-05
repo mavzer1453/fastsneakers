@@ -12,7 +12,7 @@ export const meta: Route.MetaFunction = ({matches, location}) => {
     {
       title: 'Shipping & delivery',
       description:
-        'Free shipping on every order, worldwide — no minimum. Dispatched within 1–3 business days, delivered in 5–15 business days, always tracked.',
+        'Free shipping on every order, worldwide — no minimum. Dispatched within 2–5 business days, delivered in 10–17 business days in total, always tracked.',
     },
   );
 };
@@ -48,14 +48,14 @@ export default function ShippingPage() {
         <li>
           <span className="ship-step-no">2</span>
           <div>
-            <strong>{t('Shipped in 1–3 business days')}</strong>
+            <strong>{t('Shipped in 2–5 business days')}</strong>
             <span>{t('Track & trace link the moment it leaves')}</span>
           </div>
         </li>
         <li>
           <span className="ship-step-no">3</span>
           <div>
-            <strong>{t('Delivered in 5–15 business days')}</strong>
+            <strong>{t('Delivered in 10–17 business days')}</strong>
             <span>{t('Tracked to your door, every order')}</span>
           </div>
         </li>
@@ -106,7 +106,7 @@ export default function ShippingPage() {
             <h3>{t('Processing & delivery')}</h3>
             <p>
               {t(
-                'Orders are picked, verified and handed to the carrier within 1–3 business days. Delivery then takes up to 15 business days, depending on the destination and carrier.',
+                'Orders are prepared and handed to the carrier within 2–5 business days. Delivery takes 10–17 business days in total, depending on the destination and carrier.',
               )}
             </p>
           </div>

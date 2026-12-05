@@ -377,7 +377,7 @@ function AnnouncementBar() {
         ]
       : []),
     `⚡ ${t('Free Shipping Worldwide')}`,
-    `✦ ${t('Sourced from partners — every item 100% authentic')}`,
+    `✦ ${t('Free tracked shipping, worldwide')}`,
     `↩ ${t('{days}-day returns · secure checkout').replace(
       '{days}',
       String(SHOP.returnDays),

@@ -339,7 +339,7 @@ export function ProductGallery({
                 <p className="pg-authn-copy">
                   <Emphasised
                     text={t(
-                      'Each item is carefully checked for {i}authenticity{/i} — 100% genuine guaranteed.',
+                      'Every item is {i}brand new{/i} and ships free with tracking.',
                     )}
                   />
                 </p>
@@ -404,7 +404,7 @@ export function ProductGallery({
                 type="button"
                 role="tab"
                 aria-selected={index === count}
-                aria-label={t('Authenticity guarantee')}
+                aria-label={t('Our promise')}
                 className={`hero-show-dot${index === count ? ' is-on' : ''}`}
                 onClick={() => go(count)}
               />
@@ -442,7 +442,7 @@ export function ProductGallery({
               index === count ? ' is-active' : ''
             }`}
             aria-current={index === count}
-            aria-label={t('Authenticity guarantee')}
+            aria-label={t('Our promise')}
             onClick={() => go(count)}
           >
             <BsPatchCheck aria-hidden="true" />

@@ -25,10 +25,10 @@ const ADMIN_API_VERSION = '2025-07';
 const BUCKYDROP_TRACKING =
   'https://www.buckydrop.com/api/buckydrop/portal/logistics/tracking';
 
-/** Processing window we promise (business days) — SHOP.shipsWithin says 1–3. */
-const PROCESSING_BUSINESS_DAYS = 3;
-/** Delivery window we promise after dispatch (business days) — policy says 5–15. */
-const DELIVERY_BUSINESS_DAYS = 15;
+/** Processing window we promise (business days) — SHOP.shipsWithin says 2–5. */
+const PROCESSING_BUSINESS_DAYS = 5;
+/** Delivery window we promise after dispatch (business days) — policy says 8–12 (10–17 in total). */
+const DELIVERY_BUSINESS_DAYS = 12;
 
 const TRACKING_TIMEOUT_MS = 8_000;
 const TRACKING_CACHE_MS = 15 * 60_000;
@@ -710,7 +710,7 @@ function buildView(input: ViewInput): TrackView {
     message = 'Some exclusive pairs take a little longer to reach you, but your parcel is on its way and we are keeping a close eye on it. We hope it’s with you very soon!';
   } else if (stage === 0) {
     headline = 'We’re preparing your order';
-    message = 'Your order is confirmed and our team is getting it ready. Most orders ship within 1–3 business days, and you’ll get an email as soon as it’s on its way.';
+    message = 'Your order is confirmed and our team is getting it ready. Most orders ship within 2–5 business days, and you’ll get an email as soon as it’s on its way.';
   } else if (stage === 1) {
     headline = 'Packed and ready to go';
     message = 'Your order is packed and has been handed to our delivery partner. The first tracking update usually appears within a few days.';

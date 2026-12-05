@@ -330,7 +330,7 @@ function CartCheckoutActions({
         <span>
           {t('{days}-day returns').replace('{days}', String(SHOP.returnDays))}
         </span>
-        <span>{t('100% authentic')}</span>
+        <span>{t('Brand new')}</span>
       </p>
       <PaymentIcons />
       <div className="cart-checkout-rating">

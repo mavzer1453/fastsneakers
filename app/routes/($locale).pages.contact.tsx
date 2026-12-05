@@ -260,7 +260,7 @@ export default function ContactPage() {
             <h3>{t('Quick answers')}</h3>
             <p>
               {t(
-                'Many questions about shipping times, returns, sizing and authenticity are already answered in our',
+                'Many questions about shipping times, returns and sizing are already answered in our',
               )}{' '}
               <Link to={localize('/pages/faq')}>{t('FAQ')}</Link>{' '}
               {t('and')}{' '}

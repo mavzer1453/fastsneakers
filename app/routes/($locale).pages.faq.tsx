@@ -29,7 +29,7 @@ export const meta: Route.MetaFunction = ({matches, location}) => {
     {
       title: 'FAQ',
       description:
-        'Answers about authenticity, sizing, shipping, returns and payments at Fast Sneakers.',
+        'Answers about sizing, shipping, returns and payments at Fast Sneakers.',
       jsonLd: jsonLd as never,
     },
   );
@@ -45,7 +45,7 @@ export default function FaqPage() {
         <h1>{t('Frequently asked questions')}</h1>
         <p>
           {t(
-            'Everything about authenticity, sizing, shipping, payments and returns. Not finding your answer?',
+            'Everything about sizing, shipping, payments and returns. Not finding your answer?',
           )}{' '}
           <Link to={localize('/pages/contact')}>{t('Contact us')}</Link> —{' '}
           {t(SHOP.responseTime)}.

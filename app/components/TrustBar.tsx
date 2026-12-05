@@ -68,7 +68,7 @@ export function TrustTicker() {
     t('{days}-day returns').replace('{days}', String(SHOP.returnDays)),
     t('Pay safely with secure checkout'),
     t('We reply within 1–5 business days'),
-    t('100% authentic, checked before shipping'),
+    t('Brand new and unworn'),
     ...(SHOP.reviews.show
       ? [
           t('{customers} satisfied customers').replace(
@@ -140,7 +140,7 @@ export function CollectionOfferBar() {
       <p className="collection-offer-text">
         {t('Free tracked shipping on all orders')} ·{' '}
         {t('Pay later with Klarna')} ·{' '}
-        <strong>{t('Every item 100% authentic')}</strong>
+        <strong>{t('Every item brand new')}</strong>
       </p>
       <button
         type="button"

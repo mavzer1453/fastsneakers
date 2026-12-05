@@ -111,13 +111,13 @@ export const SHOP: ShopConfig = {
   // Shipping is free on EVERY order, worldwide — amount 0 means no
   // threshold (matches the Shopify delivery profile + app/lib/shipping.ts).
   freeShipping: {amount: 0, currency: 'EUR', symbol: '€', display: '€0'},
-  shipsWithin: '1–3 business days',
-  deliveryEstimate: '5–15 business days worldwide, tracked',
+  shipsWithin: '2–5 business days',
+  deliveryEstimate: '10–17 business days in total, tracked',
   returnDays: 14,
   uncollectedFee: '€15',
   returnAdminFee: '€15',
   disclaimer:
-    'Every item is 100% authentic, sourced from trusted partners and checked before it ships.',
+    'Every item is brand new and sourced from trusted partners.',
 
   /*
    * Social proof, in one place so the homepage ribbon, the social-proof band

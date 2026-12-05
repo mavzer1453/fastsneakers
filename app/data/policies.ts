@@ -390,7 +390,7 @@ export const POLICIES: PolicyEntry[] = [
       <p>Here’s everything you need to know about how and when your ${SHOP.name} order ships.</p>
 
       <h2>Processing time</h2>
-      <p>Orders are processed and shipped within 1–3 business days after payment is received. Processing times may be longer during busy periods.</p>
+      <p>Orders are processed and shipped within 2–5 business days after payment is received. Processing times may be longer during busy periods.</p>
 
       <h2>Shipping method &amp; costs</h2>
       <p>We currently offer standard tracked shipping for all orders. <strong>Shipping is free on every order, to every destination we deliver to.</strong> No minimum order value applies.</p>
@@ -400,7 +400,7 @@ export const POLICIES: PolicyEntry[] = [
       <p>Estimated delivery times vary depending on the delivery address (calculated from the time the package is shipped from us).</p>
 
       <h2>International shipping</h2>
-      <p>We offer international shipping. Estimated delivery for international orders is 5–15 business days. Actual delivery times may vary and are subject to customs regulations.</p>
+      <p>We offer international shipping. Estimated delivery for international orders is 10–17 business days in total. Actual delivery times may vary and are subject to customs regulations.</p>
 
       <h2>Order tracking</h2>
       <p>Once your order has shipped, you will receive an email with a shipping confirmation and tracking number so you can follow your order. This may not apply to certain countries, but we will provide proof of shipment.</p>
@@ -638,7 +638,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Hier findest du alles, was du über den Versand deiner ${SHOP.name}-Bestellung wissen musst.</p>
 
         <h2>Bearbeitungszeit</h2>
-        <p>Bestellungen werden innerhalb von 1–3 Werktagen nach Zahlungseingang bearbeitet und versendet. In stark frequentierten Zeiten kann die Bearbeitung länger dauern.</p>
+        <p>Bestellungen werden innerhalb von 2–5 Werktagen nach Zahlungseingang bearbeitet und versendet. In stark frequentierten Zeiten kann die Bearbeitung länger dauern.</p>
 
         <h2>Versandart &amp; Kosten</h2>
         <p>Wir bieten derzeit für alle Bestellungen einen nachverfolgbaren Standardversand an. <strong>Der Versand ist für jede Bestellung an jedes von uns belieferte Ziel kostenlos.</strong> Es gibt keinen Mindestbestellwert.</p>
@@ -648,7 +648,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Die geschätzte Lieferzeit hängt von der Lieferadresse ab (berechnet ab dem Zeitpunkt, an dem das Paket von uns versendet wird).</p>
 
         <h2>Internationaler Versand</h2>
-        <p>Wir bieten internationalen Versand an. Die geschätzte Lieferzeit für internationale Bestellungen beträgt 5–15 Werktage. Die tatsächliche Lieferzeit kann abweichen und unterliegt den Zollbestimmungen.</p>
+        <p>Wir bieten internationalen Versand an. Die geschätzte Lieferzeit für internationale Bestellungen beträgt insgesamt 10–17 Werktage. Die tatsächliche Lieferzeit kann abweichen und unterliegt den Zollbestimmungen.</p>
 
         <h2>Sendungsverfolgung</h2>
         <p>Sobald deine Bestellung versendet wurde, erhältst du eine E-Mail mit Versandbestätigung und Sendungsnummer, mit der du deine Bestellung verfolgen kannst. In manchen Ländern ist dies eventuell nicht möglich — in diesem Fall stellen wir dir einen Versandnachweis zur Verfügung.</p>
@@ -674,7 +674,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Voici tout ce que vous devez savoir sur l'expédition de votre commande ${SHOP.name}.</p>
 
         <h2>Délai de traitement</h2>
-        <p>Les commandes sont traitées et expédiées sous 1 à 3 jours ouvrés après réception du paiement. Ce délai peut être plus long en période de forte affluence.</p>
+        <p>Les commandes sont traitées et expédiées sous 2 à 5 jours ouvrés après réception du paiement. Ce délai peut être plus long en période de forte affluence.</p>
 
         <h2>Méthode et frais de livraison</h2>
         <p>Nous proposons actuellement une livraison standard suivie pour toutes les commandes. <strong>La livraison est offerte sur chaque commande, vers chaque destination que nous desservons.</strong> Aucun montant minimum de commande n'est requis.</p>
@@ -684,7 +684,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Les délais de livraison estimés varient selon l'adresse de livraison (calculés à partir du moment où le colis est expédié depuis chez nous).</p>
 
         <h2>Livraison internationale</h2>
-        <p>Nous proposons la livraison internationale. Le délai estimé pour les commandes internationales est de 5 à 15 jours ouvrés. Les délais réels peuvent varier et dépendent des réglementations douanières.</p>
+        <p>Nous proposons la livraison internationale. Le délai estimé pour les commandes internationales est de 10 à 17 jours ouvrés au total. Les délais réels peuvent varier et dépendent des réglementations douanières.</p>
 
         <h2>Suivi de commande</h2>
         <p>Une fois votre commande expédiée, vous recevrez un e-mail de confirmation d'expédition avec un numéro de suivi. Cela peut ne pas s'appliquer à certains pays, mais nous vous fournirons une preuve d'expédition.</p>
@@ -710,7 +710,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Aquí tienes todo lo que necesitas saber sobre cómo y cuándo se envía tu pedido de ${SHOP.name}.</p>
 
         <h2>Tiempo de preparación</h2>
-        <p>Los pedidos se procesan y envían en un plazo de 1 a 3 días laborables tras recibir el pago. Este plazo puede ser mayor en periodos de mucha actividad.</p>
+        <p>Los pedidos se procesan y envían en un plazo de 2 a 5 días laborables tras recibir el pago. Este plazo puede ser mayor en periodos de mucha actividad.</p>
 
         <h2>Método y costes de envío</h2>
         <p>Actualmente ofrecemos envío estándar con seguimiento para todos los pedidos. <strong>El envío es gratuito en todos los pedidos, a todos los destinos a los que enviamos.</strong> No se aplica un importe mínimo de pedido.</p>
@@ -720,7 +720,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Los tiempos de entrega estimados varían según la dirección de entrega (se calculan desde el momento en que el paquete sale de nuestras instalaciones).</p>
 
         <h2>Envíos internacionales</h2>
-        <p>Ofrecemos envío internacional. El plazo estimado de entrega para pedidos internacionales es de 5 a 15 días laborables. Los tiempos reales pueden variar y están sujetos a la normativa aduanera.</p>
+        <p>Ofrecemos envío internacional. El plazo estimado de entrega para pedidos internacionales es de 10 a 17 días laborables en total. Los tiempos reales pueden variar y están sujetos a la normativa aduanera.</p>
 
         <h2>Seguimiento del pedido</h2>
         <p>Una vez que tu pedido haya sido enviado, recibirás un correo electrónico con la confirmación de envío y el número de seguimiento para poder rastrearlo. Esto puede no aplicarse a algunos países, pero te proporcionaremos una prueba de envío.</p>
@@ -746,7 +746,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Ecco tutto ciò che devi sapere su come e quando viene spedito il tuo ordine ${SHOP.name}.</p>
 
         <h2>Tempi di elaborazione</h2>
-        <p>Gli ordini vengono elaborati e spediti entro 1-3 giorni lavorativi dal ricevimento del pagamento. I tempi di elaborazione potrebbero essere più lunghi nei periodi di maggiore affluenza.</p>
+        <p>Gli ordini vengono elaborati e spediti entro 2-5 giorni lavorativi dal ricevimento del pagamento. I tempi di elaborazione potrebbero essere più lunghi nei periodi di maggiore affluenza.</p>
 
         <h2>Metodo e costi di spedizione</h2>
         <p>Attualmente offriamo spedizione standard tracciata per tutti gli ordini. <strong>La spedizione è gratuita su ogni ordine, verso ogni destinazione che serviamo.</strong> Non è previsto un valore minimo d'ordine.</p>
@@ -756,7 +756,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>I tempi di consegna stimati variano in base all'indirizzo di consegna (calcolati dal momento in cui il pacco viene spedito da noi).</p>
 
         <h2>Spedizioni internazionali</h2>
-        <p>Offriamo spedizioni internazionali. La consegna stimata per gli ordini internazionali è di 5-15 giorni lavorativi. I tempi effettivi possono variare e sono soggetti alle normative doganali.</p>
+        <p>Offriamo spedizioni internazionali. La consegna stimata per gli ordini internazionali è di 10-17 giorni lavorativi in totale. I tempi effettivi possono variare e sono soggetti alle normative doganali.</p>
 
         <h2>Tracciamento dell'ordine</h2>
         <p>Una volta spedito il tuo ordine, riceverai un'email con la conferma di spedizione e il numero di tracciamento per seguirlo. Questo potrebbe non essere disponibile in alcuni paesi, ma ti forniremo comunque una prova di spedizione.</p>
@@ -782,7 +782,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Här är allt du behöver veta om hur och när din ${SHOP.name}-beställning skickas.</p>
 
         <h2>Handläggningstid</h2>
-        <p>Beställningar behandlas och skickas inom 1–3 arbetsdagar efter mottagen betalning. Handläggningstiden kan vara längre under perioder med hög belastning.</p>
+        <p>Beställningar behandlas och skickas inom 2–5 arbetsdagar efter mottagen betalning. Handläggningstiden kan vara längre under perioder med hög belastning.</p>
 
         <h2>Fraktmetod och kostnader</h2>
         <p>Vi erbjuder för närvarande spårbar standardfrakt på alla beställningar. <strong>Frakten är gratis på varje beställning, till varje destination vi levererar till.</strong> Inget minsta ordervärde gäller.</p>
@@ -792,7 +792,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Uppskattade leveranstider varierar beroende på leveransadress (beräknat från den tidpunkt då paketet skickas från oss).</p>
 
         <h2>Internationell frakt</h2>
-        <p>Vi erbjuder internationell frakt. Uppskattad leveranstid för internationella beställningar är 5–15 arbetsdagar. Faktiska leveranstider kan variera och styrs av tullbestämmelser.</p>
+        <p>Vi erbjuder internationell frakt. Uppskattad leveranstid för internationella beställningar är totalt 10–17 arbetsdagar. Faktiska leveranstider kan variera och styrs av tullbestämmelser.</p>
 
         <h2>Spåra din beställning</h2>
         <p>När din beställning har skickats får du ett e-postmeddelande med en fraktbekräftelse och ett spårningsnummer så att du kan följa din beställning. Detta kanske inte gäller alla länder, men vi tillhandahåller alltid ett bevis på leverans.</p>
@@ -818,7 +818,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>${SHOP.name} siparişinizin nasıl ve ne zaman kargoya verildiğine dair bilmeniz gereken her şey burada.</p>
 
         <h2>Hazırlık süresi</h2>
-        <p>Siparişler, ödeme alındıktan sonra 1-3 iş günü içinde hazırlanıp kargoya verilir. Yoğun dönemlerde hazırlık süresi daha uzun olabilir.</p>
+        <p>Siparişler, ödeme alındıktan sonra 2-5 iş günü içinde hazırlanıp kargoya verilir. Yoğun dönemlerde hazırlık süresi daha uzun olabilir.</p>
 
         <h2>Kargo yöntemi ve ücretleri</h2>
         <p>Şu anda tüm siparişler için takip edilebilir standart kargo hizmeti sunuyoruz. <strong>Teslimat yaptığımız her adrese, her siparişte kargo ücretsizdir.</strong> Minimum sipariş tutarı uygulanmaz.</p>
@@ -828,7 +828,7 @@ export const POLICY_TRANSLATIONS: Record<
         <p>Tahmini teslimat süreleri teslimat adresine göre değişir (paketin bizden kargoya verildiği andan itibaren hesaplanır).</p>
 
         <h2>Uluslararası kargo</h2>
-        <p>Uluslararası kargo hizmeti sunuyoruz. Uluslararası siparişler için tahmini teslimat süresi 5-15 iş günüdür. Gerçek teslimat süreleri değişebilir ve gümrük mevzuatına tabidir.</p>
+        <p>Uluslararası kargo hizmeti sunuyoruz. Uluslararası siparişler için tahmini teslimat süresi toplam 10-17 iş günüdür. Gerçek teslimat süreleri değişebilir ve gümrük mevzuatına tabidir.</p>
 
         <h2>Sipariş takibi</h2>
         <p>Siparişiniz kargoya verildiğinde, siparişinizi takip edebilmeniz için kargo onayı ve takip numarası içeren bir e-posta alacaksınız. Bu, bazı ülkeler için geçerli olmayabilir; bu durumda size bir gönderi kanıtı sağlarız.</p>
