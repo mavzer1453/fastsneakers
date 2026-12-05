@@ -263,6 +263,33 @@ function redirectLegacyOptionParams(
 }
 
 /**
+ * Google Shopping and Shopify's own links point at a variant with
+ * `?variant=<numeric id>` (the Online Store convention). Hydrogen selects
+ * variants by option params instead, so without this the page would show the
+ * first available variant — a different size, and possibly a different price
+ * or availability, than the one the shopper (or Google's landing-page check)
+ * clicked. Resolve the id to its options; `null` when absent or unknown.
+ */
+async function selectedOptionsFromVariantParam(
+  request: Request,
+  storefront: Route.LoaderArgs['context']['storefront'],
+): Promise<Array<{name: string; value: string}> | null> {
+  const raw = new URL(request.url).searchParams.get('variant');
+  if (!raw || !/^\d{1,20}$/.test(raw)) return null;
+  try {
+    const {node} = await storefront.query(VARIANT_OPTIONS_QUERY, {
+      variables: {id: `gid://shopify/ProductVariant/${raw}`},
+    });
+    const options = node && 'selectedOptions' in node ? node.selectedOptions : null;
+    return options?.length
+      ? options.map((o) => ({name: o.name, value: o.value}))
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Load data necessary for rendering content above the fold. This is the critical data
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  */
@@ -276,7 +303,12 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
 
   const [{product}] = await Promise.all([
     storefront.query(PRODUCT_QUERY, {
-      variables: {handle, selectedOptions: getSelectedProductOptions(request)},
+      variables: {
+        handle,
+        selectedOptions:
+          (await selectedOptionsFromVariantParam(request, storefront)) ??
+          getSelectedProductOptions(request),
+      },
     }),
     // Add other queries here, so that they are loaded in parallel
   ]);
@@ -1068,6 +1100,23 @@ const PRODUCT_FRAGMENT = `#graphql
     }
   }
   ${PRODUCT_VARIANT_FRAGMENT}
+` as const;
+
+const VARIANT_OPTIONS_QUERY = `#graphql
+  query VariantOptions(
+    $id: ID!
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    node(id: $id) {
+      ... on ProductVariant {
+        selectedOptions {
+          name
+          value
+        }
+      }
+    }
+  }
 ` as const;
 
 const PRODUCT_QUERY = `#graphql
