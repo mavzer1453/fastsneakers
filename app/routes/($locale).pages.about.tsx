@@ -42,7 +42,7 @@ export default function AboutPage() {
           </p>
           <p>
             {t(
-              "So we built the store we wanted to shop at ourselves: a curated selection of sneakers, tees, hoodies and outerwear from the brands that matter — sourced through partners we know, checked piece by piece, and priced so you don't need a bidding war to get dressed.",
+              "So we built the store we wanted to shop at ourselves: a curated selection of sneakers, tees, hoodies and outerwear from the brands that matter — sourced through partners we know, and priced so you don't need a bidding war to get dressed.",
             )}
           </p>
           <p>
@@ -66,7 +66,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="about-value-card">
-            <h3>{t('A wide range, checked')}</h3>
+            <h3>{t('A wide range')}</h3>
             <p>
               {t(
                 'Thousands of sneakers, clothing and accessories from the brands that matter, from limited collabs to everyday staples. Every item is brand new and unworn.',

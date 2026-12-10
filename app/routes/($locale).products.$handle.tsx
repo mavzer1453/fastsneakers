@@ -58,6 +58,19 @@ const SHIPPING_COUNTRIES = [
   'FI', 'PL', 'CZ', 'GB', 'CH', 'NO', 'US', 'CA', 'AU', 'TR',
 ];
 
+/**
+ * Only emit a SKU Google accepts in structured data: one plain code of at
+ * most 50 characters. Some imported variants carry several supplier codes
+ * joined with "/" (up to 55 chars), which Search Console flags as an
+ * invalid sku value and invalid string length (9 Dec 2026). Those are
+ * left out of the JSON-LD only; the variant's SKU in Shopify (used for
+ * fulfilment and the Merchant Center feed) is untouched.
+ */
+function skuOf(sku?: string | null): string | undefined {
+  const s = (sku ?? '').trim();
+  return /^[A-Za-z0-9._-]{1,50}$/.test(s) ? s : undefined;
+}
+
 /** A barcode is only a GTIN when it is 8, 12, 13 or 14 digits. */
 function gtinOf(barcode?: string | null): string | undefined {
   const digits = (barcode ?? '').trim();
@@ -100,7 +113,7 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
                   brandFromTitle(product.title)?.label,
               }
             : undefined,
-          sku: variant?.sku ?? undefined,
+          sku: skuOf(variant?.sku),
           // A real GTIN (EAN/UPC barcode) when the variant has one; never a
           // made-up number.
           ...(gtinOf(variant?.barcode) ? {gtin: gtinOf(variant?.barcode)} : {}),
