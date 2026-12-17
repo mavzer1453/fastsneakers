@@ -1354,12 +1354,8 @@ const MARQUEE_BRANDS: Array<{label: string; handle: string}> = [
   {label: 'ASICS', handle: 'asics'},
   {label: 'Essentials', handle: 'essentials'},
   {label: 'Supreme', handle: 'supreme'},
-  {label: 'Yeezy', handle: 'yeezy'},
-  {label: 'Salomon', handle: 'salomon'},
   {label: 'Stussy', handle: 'stussy'},
-  {label: 'Sp5der', handle: 'sp5der'},
   {label: 'Jacquemus', handle: 'jacquemus'},
-  {label: 'Puma', handle: 'puma'},
   {label: 'Vans', handle: 'vans'},
 ];
 

@@ -250,7 +250,6 @@ const STUSSY: CategoryGroup = {
 const SP5DER: CategoryGroup = {
   heading: 'Sp5der',
   links: [
-    {label: 'All Sp5der', handle: 'sp5der'},
     {label: 'Travis Scott T-Shirts', handle: 'travis-scott-t-shirts'},
   ],
 };
@@ -291,7 +290,6 @@ const BRANDS: CategoryGroup = {
     {label: 'Represent', handle: 'represent'},
     {label: 'NOCTA', handle: 'nocta'},
     {label: 'AMI Paris', handle: 'ami-paris'},
-    {label: 'Sp5der', handle: 'sp5der'},
     {label: 'Supreme', handle: 'supreme'},
     {label: 'Jacquemus', handle: 'jacquemus'},
     {label: 'Vale Forever', handle: 'vale-forever'},
@@ -314,7 +312,6 @@ const CLOTHING: CategoryGroup = {
     {label: 'Essentials', handle: 'essentials'},
     {label: 'Supreme', handle: 'supreme'},
     {label: 'Stussy', handle: 'stussy'},
-    {label: 'Sp5der', handle: 'sp5der'},
     {label: 'Sale', handle: 'sale'},
   ],
 };

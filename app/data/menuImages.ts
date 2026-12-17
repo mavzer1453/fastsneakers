@@ -24,6 +24,10 @@ const CDN = 'https://cdn.shopify.com/s/files/1/1024/9466/7139/files';
 const OWN_CDN = 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files';
 
 export const MENU_IMAGES: Record<string, string> = {
+  // Replacements for files the original store deleted (Dec 2026).
+  accessories: `${OWN_CDN}/JacquemusLeChiquitoMoyenLightBrown.png?width=160`,
+  'caps-hats': `${OWN_CDN}/1118570-BLK-main.png?width=160`,
+  'collab-palace': `${OWN_CDN}/Nike_Air_Max_95_Big_Bubble_Palace.png?width=160`,
   'maison-mihara-yasuhiro': `${OWN_CDN}/MaisonMiharaYasuhiroPetersonOGSoleCanvasHighBlack.png?width=160`,
   'vale-forever': `${OWN_CDN}/11451_1SS2604VFBSTB_BLAC-main.webp?width=160`,
   'vale-forever-t-shirts': `${OWN_CDN}/vale-forever-chopper-tee-black-main.webp?width=160`,
