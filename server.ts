@@ -3,7 +3,11 @@ import {isbot} from 'isbot';
 import {createRequestHandler, storefrontRedirect} from '@shopify/hydrogen';
 import type {HydrogenSession} from '@shopify/hydrogen';
 import {createHydrogenRouterContext} from '~/lib/context';
-import {resolveLocaleForCountry, SUPPORTED_LOCALES} from '~/lib/i18n';
+import {
+  marketLinkRedirect,
+  resolveLocaleForCountry,
+  SUPPORTED_LOCALES,
+} from '~/lib/i18n';
 
 /**
  * First-visit geolocation: send a new visitor straight to the language and
@@ -85,6 +89,22 @@ export default {
         env,
         executionContext,
       );
+
+      // Google Shopping / Shopify Markets links (`/de/products/x`,
+      // `?country=GB&currency=GBP`) → our locale prefix, for every client
+      // including crawlers, so the landing page matches the feed.
+      if (
+        (request.method === 'GET' || request.method === 'HEAD') &&
+        !new URL(request.url).pathname.endsWith('.data')
+      ) {
+        const marketUrl = marketLinkRedirect(request.url);
+        if (marketUrl) {
+          return new Response(null, {
+            status: 302,
+            headers: {Location: marketUrl},
+          });
+        }
+      }
 
       const geoRedirectUrl = getGeoRedirectUrl(request, hydrogenContext.session);
       if (geoRedirectUrl) {

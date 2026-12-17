@@ -244,6 +244,82 @@ export function resolveLocaleForCountry(
   );
 }
 
+/**
+ * Translates a Shopify Markets link into the matching Hydrogen locale URL.
+ *
+ * Google Shopping (and anything else fed by the Shopify Google & YouTube app)
+ * links to the Online Store domain with Shopify's own market format:
+ *   /products/x?variant=1&country=GB&currency=GBP        (English feeds)
+ *   /de/products/x?variant=1&country=CH&currency=CHF     (other languages)
+ * The checkout domain's theme forwards those paths unchanged to Hydrogen,
+ * which knows neither the `/de/` language subfolder (→ 404, Merchant Center
+ * "Product page unavailable") nor the `country`/`currency` parameters (→ the
+ * page shows euros while the ad and the feed promise pounds). This maps
+ * them onto our `/{language}-{country}` prefixes, e.g. `/en-gb/products/x`.
+ *
+ * Applies to crawlers too: the landing page Google checks must show the
+ * same currency and price as the feed. Returns `null` when the URL needs no
+ * change (already prefixed, or plain English/EUR without market hints).
+ */
+export function marketLinkRedirect(href: string): string | null {
+  const url = new URL(href);
+  const pathname = url.pathname;
+
+  const hasPrefix = SUPPORTED_LOCALES.some(
+    (locale) =>
+      locale.pathPrefix &&
+      (pathname.toLowerCase() === locale.pathPrefix ||
+        pathname.toLowerCase().startsWith(locale.pathPrefix + '/')),
+  );
+  if (hasPrefix) return null;
+
+  const segments = pathname.split('/');
+  const first = (segments[1] ?? '').toLowerCase();
+  let language: LanguageOption['code'] | null = null;
+  let rest = pathname;
+  const shopifyLanguage = LANGUAGES.find(
+    (lang) => lang.code.toLowerCase() === first,
+  );
+  if (shopifyLanguage) {
+    language = shopifyLanguage.code;
+    rest = '/' + segments.slice(2).join('/');
+  }
+
+  const currencyParam = url.searchParams.get('currency')?.toUpperCase() ?? null;
+  const countryParam = url.searchParams.get('country')?.toUpperCase() ?? null;
+  if (!language && !currencyParam && !countryParam) return null;
+
+  let currency =
+    currencyParam && CURRENCIES.some((c) => c.code === currencyParam)
+      ? currencyParam
+      : null;
+  if (!currency && countryParam) {
+    currency = resolveLocaleForCountry(countryParam)?.currency ?? null;
+  }
+  currency ??= 'EUR';
+
+  const wanted = language ?? 'EN';
+  const target =
+    SUPPORTED_LOCALES.find(
+      (locale) => locale.language === wanted && locale.currency === currency,
+    ) ??
+    SUPPORTED_LOCALES.find(
+      (locale) => locale.language === 'EN' && locale.currency === currency,
+    ) ??
+    DEFAULT_LOCALE;
+
+  // English/EUR lives at the unprefixed root: an English link that only
+  // carries euro hints already shows the right store — leave it alone.
+  if (!target.pathPrefix && !language) return null;
+
+  url.searchParams.delete('country');
+  url.searchParams.delete('currency');
+  const search = url.searchParams.toString();
+
+  const path = rest === '/' && target.pathPrefix ? '' : rest || '/';
+  return target.pathPrefix + path + (search ? '?' + search : '');
+}
+
 
 /**
  * Prefixes an internal path with the active market prefix, for server-side
