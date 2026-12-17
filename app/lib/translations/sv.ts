@@ -620,7 +620,6 @@ export const SV: Record<string, string> = {
   "Popular brands": "Populära märken",
   "Shop all brands": "Se alla märken",
   "Shop more": "Se mer",
-  "{i}Guaranteed{/i} Real": "{i}Garanterat{/i} äkta",
   "Every item is {i}brand new{/i} and ships free with tracking.": "Varje artikel är {i}helt ny{/i} och skickas fritt med spårning.",
   "Share": "Dela",
   "Link copied": "Länk kopierad",

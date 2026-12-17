@@ -620,7 +620,6 @@ export const TR: Record<string, string> = {
   "Popular brands": "Popüler markalar",
   "Shop all brands": "Tüm markaları gör",
   "Shop more": "Daha fazla",
-  "{i}Guaranteed{/i} Real": "{i}Garantili{/i} orijinal",
   "Every item is {i}brand new{/i} and ships free with tracking.": "Her ürün {i}yepyenidir{/i} ve ücretsiz takipli kargoyla gönderilir.",
   "Share": "Paylaş",
   "Link copied": "Bağlantı kopyalandı",

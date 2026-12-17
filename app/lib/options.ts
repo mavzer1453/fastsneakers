@@ -13,10 +13,21 @@ export function displayOptionName(name: string): string {
   // Imported catalogs name the size option many ways: "Size", "Maat",
   // "Schoenmaat", the typo'd "Mate", the default "Title", "Größe",
   // "Taille"… — they all mean Size and must all get the size dropdown.
+  // Shopify's machine translation renders the typo'd "Mate" as a friend in
+  // other languages ("Kumpel" in German, …) — those are Size too.
+  const MATE_TRANSLATIONS = [
+    'kumpel', 'compagnon', 'pote', 'camarade', 'compañero', 'compagno',
+    'amico', 'kompis', 'kamrat', 'arkadaş', 'dostum', 'eş',
+  ];
   if (
     normalized === 'title' ||
     normalized === 'mate' ||
+    MATE_TRANSLATIONS.includes(normalized) ||
     normalized.includes('size') ||
+    normalized.includes('talla') ||
+    normalized.includes('taglia') ||
+    normalized.includes('storlek') ||
+    normalized.includes('beden') ||
     normalized.includes('maat') ||
     normalized.includes('größe') ||
     normalized.includes('grösse') ||

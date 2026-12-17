@@ -322,7 +322,9 @@ export function ProductGallery({
               </div>
             ))}
 
-            {/* Last slide on every product: the authenticity guarantee, with
+            {/* Last slide on every product: what every order is (brand new, free
+                tracked shipping) — no authenticity guarantee, which we cannot
+                back up — with
                 the product's own photo so it reads as part of the set rather
                 than an advert spliced onto the end. */}
             <div
@@ -334,7 +336,7 @@ export function ProductGallery({
                   <img src={authnSrc} alt="" loading="lazy" draggable={false} />
                 </div>
                 <p className="pg-authn-title">
-                  <Emphasised text={t('{i}Guaranteed{/i} Real')} />
+                  <Emphasised text={t('{i}Brand new{/i} & unworn')} />
                 </p>
                 <p className="pg-authn-copy">
                   <Emphasised

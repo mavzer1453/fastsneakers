@@ -620,7 +620,6 @@ export const IT: Record<string, string> = {
   "Popular brands": "Brand popolari",
   "Shop all brands": "Scopri tutti i brand",
   "Shop more": "Scopri di più",
-  "{i}Guaranteed{/i} Real": "{i}Garantito{/i} autentico",
   "Every item is {i}brand new{/i} and ships free with tracking.": "Ogni articolo è {i}nuovo{/i} e viene spedito gratis con tracciamento.",
   "Share": "Condividi",
   "Link copied": "Link copiato",
