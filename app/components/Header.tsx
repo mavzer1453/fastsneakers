@@ -304,8 +304,8 @@ export function Header({
               height="219"
             />
             <span className="header-brand-name">
-              <span className="header-brand-top">{BRAND_LOCKUP.top}</span>
-              <span className="header-brand-sub">{BRAND_LOCKUP.sub}</span>
+              <span className="header-brand-top notranslate" translate="no">{BRAND_LOCKUP.top}</span>
+              <span className="header-brand-sub notranslate" translate="no">{BRAND_LOCKUP.sub}</span>
             </span>
           </NavLink>
 

@@ -660,11 +660,11 @@ function BlackFridaySlide({eager, event}: {eager: boolean; event: boolean}) {
           {event ? t('Black Friday · 26 – 30 Nov') : t('Limited time')}
         </span>
         {event ? (
-          <span className="bf-slide-title">
+          <span className="bf-slide-title notranslate" translate="no">
             Black<span>Friday</span>
           </span>
         ) : (
-          <span className="bf-slide-title">
+          <span className="bf-slide-title notranslate" translate="no">
             {t('Sale')}
             <span>{t('Deals')}</span>
           </span>
@@ -716,7 +716,7 @@ function BrandLeadSlide({eager}: {eager: boolean}) {
         <span className="bf-slide-eyebrow">
           {t('Sneakers · Streetwear · Essentials')}
         </span>
-        <span className="bf-slide-title">
+        <span className="bf-slide-title notranslate" translate="no">
           Fast<span>Sneakers</span>
         </span>
         <span className="bf-slide-sub">

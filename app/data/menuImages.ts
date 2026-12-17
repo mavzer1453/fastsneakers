@@ -84,7 +84,6 @@ export const MENU_IMAGES: Record<string, string> = {
   'men-pants-jeans': `${OWN_CDN}/308_06083c71-f46b-4747-80ce-e4ddd46405f6.jpg?width=160`,
   'men-shorts': `${OWN_CDN}/IMG-3391.png?width=160`,
   'men-tracksuits-sets': `${OWN_CDN}/11261E91-DA63-4357-B35B-1E2D21F4F5E1.png?width=160`,
-  accessories: `${OWN_CDN}/JEANS_23_c8367462-12ff-4438-8f89-ca9685c54db6.png?width=160`,
 
   // Fear of God Essentials
   essentials: `${CDN}/3AE46D18-CF24-4F72-8981-9A6D413CAB7B_160x160.webp?v=1786148951`,
@@ -145,7 +144,6 @@ export const MENU_IMAGES: Record<string, string> = {
   // Brands
   adidas: `${OWN_CDN}/adidas_Superstar_Hellstar_Hazy_Orange.png?width=160`,
   asics: `${OWN_CDN}/ASICSGel-NYCGraphiteGreyBlack_c35337f7-8eb9-41b1-9902-eb1abd4d6952.png?width=160`,
-  'sp5der': `${OWN_CDN}/file_19.png?width=160`,
   represent: `${OWN_CDN}/48F986EC-301B-45D2-A80E-54BA0F72BEAC.webp?width=160`,
   stussy: `${OWN_CDN}/stussy-t-shirt-iced-out-2271983.png?width=160`,
   corteiz: `${OWN_CDN}/191A3AD7-FB4A-453A-81EE-05BE989074B2.webp?width=160`,
@@ -171,8 +169,6 @@ export const MENU_IMAGES: Record<string, string> = {
   'kids-sneakers': `${CDN}/Jordan4RetroThunder_2023_GS.png?v=1788262448&width=160`,
 
   // Sneaker brands
-  puma: `${CDN}/311401-01-main.png?v=1788259980&width=160`,
-  salomon: `${CDN}/SalomonXT-6WhiteVanillaIcePlum.png?v=1788262279&width=160`,
   vans: `${CDN}/Vans_OTW_Old_Skool_36_Pearlized_Pack_Marshmallow_White.png?v=1788262116&width=160`,
   crocs: `${CDN}/CrocsClassicClogStrangerThings.png?v=1788262349&width=160`,
   converse: `${CDN}/A14444C-main.webp?v=1788259753&width=160`,
@@ -240,9 +236,6 @@ export const MENU_IMAGES: Record<string, string> = {
   'ugg-weather-hybrid': `${CDN}/1144096-CWTC-main.png?v=1788259591&width=160`,
 
   // Other silhouettes
-  'salomon-xt-6': `${CDN}/SalomonXT-6WhiteVanillaIcePlum.png?v=1788262279&width=161`,
-  'puma-speedcat': `${CDN}/PumaSpeedcatBalletVooDarkChocolate.png?v=1788262396&width=160`,
-  'puma-lamelo-ball': `${CDN}/311401-01-main.png?v=1788259980&width=161`,
   'vans-old-skool': `${CDN}/Vans_OTW_Old_Skool_36_Pearlized_Pack_Marshmallow_White.png?v=1788262116&width=161`,
   'crocs-classic-clog': `${CDN}/CrocsClassicClogStrangerThings.png?v=1788262349&width=161`,
   'converse-chuck-taylor': `${CDN}/A14444C-main.webp?v=1788259753&width=161`,
@@ -262,7 +255,6 @@ export const MENU_IMAGES: Record<string, string> = {
   'collab-wales-bonner': `${CDN}/adidasSambaWalesBonnerBrownCroc.png?v=1788262611&width=160`,
   'collab-bad-bunny': `${CDN}/BadBunnyxadidasAdizeroSL72_Brown_Pink.png?v=1788212453&width=160`,
   'collab-kith': `${OWN_CDN}/ASICSGel-Kayano12.1KithPeatCream.png?width=160`,
-  'collab-palace': `${CDN}/UGGTasmanSlipperPalaceBurntOliveCamo.png?v=1788262586&width=160`,
   'collab-kaws': `${CDN}/2_6fe3ecc4-4c57-47f6-956d-fe3717ec996a.png?v=1788262687&width=160`,
   'collab-clot': `${CDN}/DH2492-100-main.png?v=1788261619&width=161`,
   'collab-union': `${CDN}/Jordan1RetroHighOGSPFragmentxUnionLASportRoyal_e2e921c6-05dd-43cf-94e8-e20d35b57262.png?v=1788262210&width=160`,
@@ -279,9 +271,6 @@ export const MENU_IMAGES: Record<string, string> = {
   'supreme-accessories': `${CDN}/Supreme_New_Era_Box_Logo_Beanie_FW25_Realtree_AP_Camo.png?v=1788262290&width=160`,
   'stussy-t-shirts': `${CDN}/Stussy8BallPigmentDyedTeeBlack.png?v=1788262099&width=160`,
   'stussy-hoodies': `${CDN}/StussyBasicThermalWoodlandCamo_1.png?v=1788262107&width=160`,
-  'sp5der-hoodies': `${CDN}/Sp5der_SP5_Mint_Hoodie_Mint.png?v=1788262563&width=160`,
-  'sp5der-t-shirts': `${CDN}/Sp5derOGWebV2TeeBlackMulticolor.png?v=1788262372&width=160`,
-  'sp5der-pants': `${CDN}/Sp5derArachNYPhobiaSweatpantsAshGrey_6ed2980d-b209-4183-94f0-05d5a6dd2011.png?v=1788262562&width=160`,
   'travis-scott-t-shirts': `${OWN_CDN}/Screenshot_2025-07-15_133901-removebg-preview.png?width=160`,
   'travis-scott-hoodies': `${OWN_CDN}/Travis_Scott_x_McDonald_s_Apple_Pie_Hoodie_1.png?width=160`,
   'vale-forever-hoodies': `${CDN}/11451-10004VFTZUG-GREE-main.png?v=1788250454&width=160`,
@@ -299,7 +288,6 @@ export const MENU_IMAGES: Record<string, string> = {
   'jacquemus-le-long-bambino': `${OWN_CDN}/Jacquemus_Le_Long_Bambino_Black.png?width=160`,
   'jacquemus-croco': `${OWN_CDN}/JacquemusLeGrandBambinoCrocoLightIvory.png?width=160`,
   shoelaces: `${OWN_CDN}/Nike_Air_Force_1_Low_Rope_Laces_White_Custom.png?width=160`,
-  'caps-hats': `${OWN_CDN}/RAGNOFILO_BEANIE.jpg?width=160`,
 
   // Silhouettes that were still falling back to a text tile. Each is the
   // collection's own top product, picked for a white or transparent ground
