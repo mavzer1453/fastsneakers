@@ -781,6 +781,8 @@ const POPULAR_BRANDS: Array<{
   handle: string;
   /** Featured image of the product shown on the tile (file on the CDN). */
   image: string;
+  /** The file is on this store's own CDN rather than the shared one. */
+  own?: boolean;
   /** Run the label through the dictionary (a category, not a brand name). */
   translate?: boolean;
 }> = [
@@ -803,10 +805,12 @@ const POPULAR_BRANDS: Array<{
     image: 'ASICSGelKayano14ArcticSkyPureSilver.png?v=1786160709',
   },
   {
-    // New Balance 9060 Navy Oxford Blue
+    // New Balance 9060 Vintage Indigo. The old picture (U906023D) lived on
+    // another store's CDN and was deleted there — use a file of our own.
     label: 'New Balance',
     handle: 'new-balance',
-    image: 'U906023D-main.webp?v=1788260639',
+    image: 'new-balance-new-balance-9060-vintage-indigo_1.png',
+    own: true,
   },
   {
     // Nike Air Jordan 1 Retro Low OG SP Travis Scott Sail Tropical Pink
@@ -837,6 +841,14 @@ const POPULAR_BRANDS: Array<{
     image: 'stussy-t-shirt-iced-out-2271983.png?v=1786149373',
   },
 ];
+
+/** This store's own Shopify Files CDN. */
+const OWN_CDN = 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files';
+
+function brandTileSrc(brand: {image: string; own?: boolean}, width: number) {
+  const base = `${brand.own ? OWN_CDN : CDN}/${brand.image}`;
+  return `${base}${base.includes('?') ? '&' : '?'}width=${width}`;
+}
 
 /** Renditions the image CDN is asked for; see the <img> below. */
 const BRAND_TILE_WIDTHS = [96, 160, 240, 320];
@@ -872,9 +884,9 @@ function PopularBrands() {
                    * the pixels a phone needs (PageSpeed: ~85% of each file
                    * wasted), so the browser now picks from four widths.
                    */
-                  src={`${CDN}/${brand.image}&width=160`}
+                  src={brandTileSrc(brand, 160)}
                   srcSet={BRAND_TILE_WIDTHS.map(
-                    (width) => `${CDN}/${brand.image}&width=${width} ${width}w`,
+                    (width) => `${brandTileSrc(brand, width)} ${width}w`,
                   ).join(', ')}
                   sizes="(min-width: 64em) 10vw, (min-width: 48em) 18vw, 17vw"
                   width={320}
