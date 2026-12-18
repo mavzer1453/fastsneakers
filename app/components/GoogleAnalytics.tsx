@@ -64,8 +64,12 @@ function consentPayload(state: 'granted' | 'denied') {
  * each entry as an arguments object, so pushing a real array instead breaks
  * every queued call. Kept as Google ships it rather than rewritten.
  */
-function loadGtag(measurementId: string, adsId?: string) {
+function loadGtag(measurementId?: string, adsId?: string) {
   if (typeof window === 'undefined' || window.gtag) return;
+  // gtag.js is fetched for whichever ID exists. GA4 is optional: the Google
+  // Ads tag alone is enough for Ads' "Google tag on fastsneaker.com" check.
+  const sdkId = measurementId || adsId;
+  if (!sdkId) return;
 
   window.dataLayer = window.dataLayer || [];
   const gtag = function () {
@@ -85,7 +89,7 @@ function loadGtag(measurementId: string, adsId?: string) {
   gtag('js', new Date());
   // page_view is left to gtag.js. See the note on PAGE VIEW OWNERSHIP below
   // for why this is not fired manually.
-  gtag('config', measurementId, {send_page_view: true});
+  if (measurementId) gtag('config', measurementId, {send_page_view: true});
   // Google Ads tag (AW-…). Same gtag.js instance, second destination. This is
   // what Google Ads looks for when it checks "is the Google tag installed on
   // fastsneaker.com" — the GA4 ID alone does not satisfy that check.
@@ -100,7 +104,7 @@ function loadGtag(measurementId: string, adsId?: string) {
   whenVisitorEngages(() => {
     const script = document.createElement('script');
     script.async = true;
-    script.src = `${SDK_URL}?id=${encodeURIComponent(measurementId)}`;
+    script.src = `${SDK_URL}?id=${encodeURIComponent(sdkId)}`;
     // <head> is outside the hydrated tree, so this cannot disturb React.
     document.head.appendChild(script);
   });
@@ -166,12 +170,14 @@ export function GoogleAnalytics({
   adsId,
 }: {
   measurementId?: string;
-  /** Google Ads tag ID, `AW-XXXXXXXXXX`. Only loaded alongside GA4. */
+  /** Google Ads tag ID, `AW-XXXXXXXXXX`. Loads with or without GA4. */
   adsId?: string;
 }) {
   const location = useLocation();
   const {subscribe, register, canTrack} = useAnalytics();
   const {ready} = register('Google Analytics');
+  // Either ID turns the tag on; events go to every configured destination.
+  const tagId = measurementId || adsId;
 
   // Armed unconditionally: the add_to_cart guard below must not depend on
   // whether a measurement id happens to be configured.
@@ -181,12 +187,12 @@ export function GoogleAnalytics({
 
   // Load the SDK after hydration.
   useEffect(() => {
-    if (!measurementId) return;
+    if (!tagId) return;
     // Crawlers never get the SDK at all, so there is nothing for a stray
     // `window.gtag` call to reach. See `isLikelyBot()` in ~/lib/pixels.
     if (isLikelyBot()) return;
     loadGtag(measurementId, adsId);
-  }, [measurementId, adsId]);
+  }, [tagId, measurementId, adsId]);
 
   /*
    * PAGE VIEW OWNERSHIP
@@ -215,10 +221,10 @@ export function GoogleAnalytics({
    * this effect does now.
    */
   useEffect(() => {
-    if (!measurementId) return;
+    if (!tagId) return;
     if (isLikelyBot()) return;
     syncConsent(readConsent(canTrack()));
-  }, [measurementId, location.pathname, location.search, canTrack]);
+  }, [tagId, location.pathname, location.search, canTrack]);
 
   // Push the answer the MOMENT the cookie banner is clicked. Hydrogen only
   // re-creates `canTrack` once (when the privacy API first loads), not when
@@ -226,7 +232,7 @@ export function GoogleAnalytics({
   // the next navigation or event — and the page_view / Google Ads hits sent
   // in between stayed "denied" even for visitors who had just accepted.
   useEffect(() => {
-    if (!measurementId) return;
+    if (!tagId) return;
     if (isLikelyBot()) return;
     const onConsent = (event: Event) => {
       const detail = (event as CustomEvent<{
@@ -242,7 +248,7 @@ export function GoogleAnalytics({
     document.addEventListener('visitorConsentCollected', onConsent);
     return () =>
       document.removeEventListener('visitorConsentCollected', onConsent);
-  }, [measurementId, canTrack]);
+  }, [tagId, canTrack]);
 
   useEffect(() => {
     // `ready()` must ALWAYS be called — see the note in TikTokPixel.
@@ -250,7 +256,7 @@ export function GoogleAnalytics({
     // that is still hydrating (React #421).
     const markReady = () => startTransition(() => ready());
 
-    if (!measurementId) {
+    if (!tagId) {
       markReady();
       return;
     }
@@ -310,7 +316,7 @@ export function GoogleAnalytics({
     markReady();
     // `subscribe` is stable for the lifetime of the provider.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [measurementId]);
+  }, [tagId]);
 
   // Renders nothing — everything happens in effects, after hydration.
   return null;

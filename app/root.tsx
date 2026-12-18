@@ -139,10 +139,10 @@ export async function loader(args: Route.LoaderArgs) {
     // channel, 29 Nov 2026). A pixel ID is public; the env var can override it.
     metaPixelId: env.PUBLIC_META_PIXEL_ID || '1568193131738937',
     ga4MeasurementId: env.PUBLIC_GA4_MEASUREMENT_ID,
-    // Google Ads tag for this store's own Ads account. No fallback: an ID
-    // here would send this shop's conversions to another account. Set
-    // PUBLIC_GOOGLE_ADS_ID in Oxygen once the account exists.
-    googleAdsId: env.PUBLIC_GOOGLE_ADS_ID,
+    // Google Ads tag of Fast Sneakers' own Ads account (861-534-8984), the
+    // same AW-ID the Google & YouTube app uses at checkout. A tag ID is
+    // public; the env var can override it.
+    googleAdsId: env.PUBLIC_GOOGLE_ADS_ID || 'AW-18614256810',
     selectedLocale: storefront.i18n,
     shop: getShopAnalytics({
       storefront,
