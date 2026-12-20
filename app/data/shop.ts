@@ -59,6 +59,17 @@ interface ShopConfig {
    */
   returnAdminFee: string;
   disclaimer: string;
+  /**
+   * The seller of the products (agency model): Fast Sneakers is operated by
+   * `legalName` as sales agent for this company. Shown in the policies.
+   */
+  seller: {
+    name: string;
+    address: string[];
+    taxId: string;
+    email: string;
+    phone: string;
+  };
   reviews: {
     score: string;
     count: number;
@@ -118,6 +129,16 @@ export const SHOP: ShopConfig = {
   returnAdminFee: '€15',
   disclaimer:
     'Every item is brand new and sourced from trusted partners.',
+  seller: {
+    name: 'AeroStack Solutions',
+    address: [
+      'Sweet Life Center, Yenişehir Mah. Sümbül Sk. No: 6/1, İç Kapı No: 79',
+      '34912 Pendik / İstanbul, Türkiye',
+    ],
+    taxId: 'Pendik V.D. · VKN 6131135654',
+    email: 'info@aerostacksolutions.com',
+    phone: '+90 534 668 88 89',
+  },
 
   /*
    * Social proof, in one place so the homepage ribbon, the social-proof band

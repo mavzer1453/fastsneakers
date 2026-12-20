@@ -11,6 +11,41 @@ const SUPPORT_EMAIL = SHOP.email;
 const mail = (label = SUPPORT_EMAIL) =>
   `<a href="mailto:${SUPPORT_EMAIL}">${label}</a>`;
 
+// Seller block (agency model): Fastsneaker is operated by SHOP.legalName as
+// sales agent for SHOP.seller, which sells and ships the products.
+interface SellerLabels {
+  heading: string;
+  intro: string;
+  seller: string;
+  address: string;
+  tax: string;
+  email: string;
+  phone: string;
+  operated: (email: string) => string;
+}
+const sellerBlock = (l: SellerLabels) => `
+        <h2>${l.heading}</h2>
+        <p>${l.intro}</p>
+        <ul>
+          <li><strong>${l.seller}:</strong> ${SHOP.seller.name}</li>
+          <li><strong>${l.address}:</strong> ${SHOP.seller.address.join(', ')}</li>
+          <li><strong>${l.tax}:</strong> ${SHOP.seller.taxId}</li>
+          <li><strong>${l.email}:</strong> ${SHOP.seller.email}</li>
+          <li><strong>${l.phone}:</strong> ${SHOP.seller.phone}</li>
+        </ul>
+        <p>${l.operated(mail())}</p>`;
+const SELLER_EN = sellerBlock({
+  heading: 'Seller of the products',
+  intro: 'Products ordered on Fastsneaker are sold and shipped by:',
+  seller: 'Seller',
+  address: 'Address',
+  tax: 'Tax office and number',
+  email: 'Email',
+  phone: 'Phone',
+  operated: (m) =>
+    `Fastsneaker is operated by ${SHOP.legalName} as sales agent for ${SHOP.seller.name}. For questions about your order, please email ${m} first.`,
+});
+
 /** Every language except the source one. */
 type TranslatedLanguage = Exclude<Language, 'EN'>;
 
@@ -422,7 +457,7 @@ export const POLICIES: PolicyEntry[] = [
   {
     handle: 'contact-information',
     title: 'Contact Information',
-    updated: 'Last updated: September 2026',
+    updated: 'Last updated: December 2026',
     intro: 'How to reach us and when to expect a reply.',
     body: `
       <p>Have a question about your order, a product, or anything else? We’re happy to help.</p>
@@ -433,6 +468,7 @@ export const POLICIES: PolicyEntry[] = [
         <li><strong>Email:</strong> ${mail()}</li>
         ${SHOP.phone ? `<li><strong>Phone:</strong> <a href="${SHOP.phone.href}">${SHOP.phone.display}</a></li>` : ''}
       </ul>
+${SELLER_EN}
 
       <h2>Response times</h2>
       <p>We reply to all messages within 1–5 business days.</p>
@@ -447,13 +483,13 @@ export const POLICIES: PolicyEntry[] = [
   {
     handle: 'legal-notice',
     title: 'Legal Notice',
-    updated: 'Last updated: September 2026',
-    intro: 'The company behind Fast Sneakers.',
+    updated: 'Last updated: December 2026',
+    intro: 'The company behind Fastsneaker.',
     body: `
-      <p>${SHOP.name} is an online store operated by ${SHOP.legalName}.</p>
+      <p>Fastsneaker is an online store operated by ${SHOP.legalName} as sales agent for ${SHOP.seller.name}, which sells and ships the products.</p>
       <ul>
         <li><strong>Business name:</strong> ${SHOP.legalName}</li>
-        <li><strong>Trade name:</strong> ${SHOP.name}</li>
+        <li><strong>Trade name:</strong> Fastsneaker</li>
         ${SHOP.owner ? `<li><strong>Owner:</strong> ${SHOP.owner}</li>` : ''}
         ${SHOP.address ? `<li><strong>Registered address:</strong> ${SHOP.address.join(', ')}</li>` : ''}
         <li><strong>Email:</strong> ${mail()}</li>
@@ -462,7 +498,8 @@ export const POLICIES: PolicyEntry[] = [
         ${SHOP.vatId ? `<li><strong>VAT number:</strong> ${SHOP.vatId}</li>` : ''}
         <li><strong>Website:</strong> fastsneaker.com</li>
       </ul>
-      <p>${SHOP.name} is an independent retailer and is not affiliated with or endorsed by the brands it sells. Brand names and trademarks belong to their respective owners.</p>
+${SELLER_EN}
+      <p>${SHOP.seller.name} is an independent reseller. Neither ${SHOP.legalName} nor ${SHOP.seller.name} is affiliated with or endorsed by the brands offered on Fastsneaker. Brand names and trademarks belong to their respective owners.</p>
       <p>Complaints can be sent to ${mail()}. Consumers in Belgium can also contact the Consumer Mediation Service (<a href="https://mediationconsommateur.be" rel="noopener">mediationconsommateur.be</a>).</p>
     `,
   },
@@ -502,6 +539,8 @@ export const POLICY_TRANSLATIONS: Record<
           ${companyIdentityDE}
         </ul>
 
+        ${sellerBlock({heading: 'Verkäufer der Produkte', intro: 'Bei Fastsneaker bestellte Produkte werden verkauft und versendet von:', seller: 'Verkäufer', address: 'Adresse', tax: 'Finanzamt und Steuernummer', email: 'E-Mail', phone: 'Telefon', operated: (m) => `Fastsneaker wird von ${SHOP.legalName} als Handelsvertreter von ${SHOP.seller.name} betrieben. Bei Fragen zu deiner Bestellung schreibe bitte zuerst an ${m}.`})}
+
         <h2>Antwortzeiten</h2>
         <p>Wir beantworten alle Anfragen in der Regel innerhalb von 1–2 Werktagen. In stark frequentierten Zeiten und an Feiertagen kann es etwas länger dauern.</p>
 
@@ -525,6 +564,8 @@ export const POLICY_TRANSLATIONS: Record<
         <ul>
           ${companyIdentityFR}
         </ul>
+
+        ${sellerBlock({heading: 'Vendeur des produits', intro: 'Les produits commandés sur Fastsneaker sont vendus et expédiés par :', seller: 'Vendeur', address: 'Adresse', tax: 'Bureau des impôts et numéro fiscal', email: 'E-mail', phone: 'Téléphone', operated: (m) => `Fastsneaker est exploité par ${SHOP.legalName} en tant qu'agent commercial de ${SHOP.seller.name}. Pour toute question sur votre commande, écrivez d'abord à ${m}.`})}
 
         <h2>Délais de réponse</h2>
         <p>Nous répondons à toutes les demandes sous 1 à 2 jours ouvrés. Ce délai peut être légèrement plus long en période de forte activité ou pendant les jours fériés.</p>
@@ -550,6 +591,8 @@ export const POLICY_TRANSLATIONS: Record<
           ${companyIdentityES}
         </ul>
 
+        ${sellerBlock({heading: 'Vendedor de los productos', intro: 'Los productos pedidos en Fastsneaker son vendidos y enviados por:', seller: 'Vendedor', address: 'Dirección', tax: 'Oficina tributaria y número fiscal', email: 'Correo electrónico', phone: 'Teléfono', operated: (m) => `Fastsneaker está gestionada por ${SHOP.legalName} como agente comercial de ${SHOP.seller.name}. Si tienes preguntas sobre tu pedido, escribe primero a ${m}.`})}
+
         <h2>Tiempos de respuesta</h2>
         <p>Intentamos responder a todas las consultas en un plazo de 1 a 2 días laborables. La respuesta puede tardar un poco más durante periodos de mucha actividad o festivos.</p>
 
@@ -573,6 +616,8 @@ export const POLICY_TRANSLATIONS: Record<
         <ul>
           ${companyIdentityIT}
         </ul>
+
+        ${sellerBlock({heading: 'Venditore dei prodotti', intro: 'I prodotti ordinati su Fastsneaker sono venduti e spediti da:', seller: 'Venditore', address: 'Indirizzo', tax: 'Ufficio delle imposte e codice fiscale', email: 'Email', phone: 'Telefono', operated: (m) => `Fastsneaker è gestito da ${SHOP.legalName} in qualità di agente commerciale di ${SHOP.seller.name}. Per domande sul tuo ordine, scrivi prima a ${m}.`})}
 
         <h2>Tempi di risposta</h2>
         <p>Cerchiamo di rispondere a tutte le richieste entro 1-2 giorni lavorativi. Nei periodi di maggiore affluenza o durante le festività la risposta potrebbe richiedere un po' più di tempo.</p>
@@ -598,6 +643,8 @@ export const POLICY_TRANSLATIONS: Record<
           ${companyIdentitySV}
         </ul>
 
+        ${sellerBlock({heading: 'Säljare av produkterna', intro: 'Produkter som beställs på Fastsneaker säljs och skickas av:', seller: 'Säljare', address: 'Adress', tax: 'Skattekontor och skattenummer', email: 'E-post', phone: 'Telefon', operated: (m) => `Fastsneaker drivs av ${SHOP.legalName} som handelsagent för ${SHOP.seller.name}. Har du frågor om din beställning, mejla först ${m}.`})}
+
         <h2>Svarstider</h2>
         <p>Vi strävar efter att svara på alla förfrågningar inom 1–2 arbetsdagar. Under perioder med hög belastning eller helgdagar kan det ta något längre tid.</p>
 
@@ -621,6 +668,8 @@ export const POLICY_TRANSLATIONS: Record<
         <ul>
           ${companyIdentityTR}
         </ul>
+
+        ${sellerBlock({heading: 'Ürünlerin satıcısı', intro: 'Fastsneaker üzerinden sipariş edilen ürünler şu firma tarafından satılır ve gönderilir:', seller: 'Satıcı', address: 'Adres', tax: 'Vergi dairesi ve numarası', email: 'E-posta', phone: 'Telefon', operated: (m) => `Fastsneaker, ${SHOP.seller.name} firmasının ticari temsilcisi olarak ${SHOP.legalName} tarafından işletilmektedir. Siparişinizle ilgili sorularınız için lütfen önce ${m} adresine yazın.`})}
 
         <h2>Yanıt süreleri</h2>
         <p>Tüm taleplere 1-2 iş günü içinde yanıt vermeyi hedefliyoruz. Yoğun dönemlerde ve tatillerde yanıt süresi biraz daha uzayabilir.</p>
