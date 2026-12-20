@@ -468,13 +468,14 @@ export const POLICIES: PolicyEntry[] = [
         <li><strong>Email:</strong> ${mail()}</li>
         ${SHOP.phone ? `<li><strong>Phone:</strong> <a href="${SHOP.phone.href}">${SHOP.phone.display}</a></li>` : ''}
       </ul>
-${SELLER_EN}
 
       <h2>Response times</h2>
       <p>We reply to all messages within 1–5 business days.</p>
 
       <h2>Order support</h2>
       <p>For the fastest help, include your order number in your email. You can track your order at any time on our <a href="/pages/track-order">Track your order</a> page — no account or password needed.</p>
+
+${SELLER_EN}
 
       <h2>Legal notice</h2>
       <p>Full company details are in our <a href="/policies/legal-notice">Legal notice</a>.</p>
