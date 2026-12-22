@@ -245,6 +245,17 @@ export function resolveLocaleForCountry(
 }
 
 /**
+ * Euro countries whose visitors get the store in their browser language on
+ * a first visit (only the language changes; it stays the euro store).
+ * Belgium: French (Wallonia, Brussels) → /fr-fr, German (Ostbelgien) →
+ * /de-de. There is no Dutch store yet, so a Dutch-speaking (Flemish)
+ * browser keeps the English store, as before.
+ */
+const BROWSER_LANGUAGE_COUNTRIES: Record<string, LanguageOption['code'][]> = {
+  BE: ['FR', 'DE'],
+};
+
+/**
  * First-visit guess for a real visitor: the country's store, in the
  * visitor's own language when the country has several (Switzerland:
  * German, French, Italian; Canada: English, French). The browser's
@@ -260,7 +271,9 @@ export function resolveLocaleForVisitor(
 ): Locale | null {
   const base = resolveLocaleForCountry(countryCode);
   if (!base || !countryCode || !acceptLanguage) return base;
-  const extras = EXTRA_REGIONAL_LANGUAGES[countryCode.toUpperCase()];
+  const extras =
+    EXTRA_REGIONAL_LANGUAGES[countryCode.toUpperCase()] ??
+    BROWSER_LANGUAGE_COUNTRIES[countryCode.toUpperCase()];
   if (!extras?.length) return base;
 
   // English too: an English-speaking visitor in Switzerland reads the
@@ -282,10 +295,17 @@ export function resolveLocaleForVisitor(
     .filter((entry) => entry.language && entry.q > 0)
     .sort((a, b) => b.q - a.q || a.index - b.index);
 
-  const match = preferred.find((entry) =>
-    allowed.includes(entry.language as LanguageOption['code']),
+  // Dutch (a Flemish browser) is a language we don't sell in yet: it ends
+  // the search, so "nl, fr, en" keeps the English store instead of jumping
+  // to French because French happens to be second.
+  const match = preferred.find(
+    (entry) =>
+      entry.language === 'NL' ||
+      allowed.includes(entry.language as LanguageOption['code']),
   );
-  if (!match || match.language === base.language) return base;
+  if (!match || match.language === 'NL' || match.language === base.language) {
+    return base;
+  }
 
   return (
     SUPPORTED_LOCALES.find(
