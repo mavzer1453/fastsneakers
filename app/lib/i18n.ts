@@ -245,6 +245,30 @@ export function resolveLocaleForCountry(
 }
 
 /**
+ * The locales that are a real regional store: for every non-euro country we
+ * ship to, the locale a visitor from that country lands on (/en-gb for the
+ * UK, /en-us, /de-ch, /sv-se, /tr-tr ...). These are the pages that carry a
+ * country's own currency and prices, so each is indexed on its own URL with
+ * its own hreflang (en-GB, en-US, de-CH ...). Every other non-euro
+ * combination (German in pounds, Turkish in dollars ...) is nobody's
+ * natural store and keeps collapsing onto its language's euro page.
+ */
+export const REGIONAL_LOCALES: Locale[] = Object.keys(SINGLE_CURRENCY_COUNTRIES)
+  .map((country) => resolveLocaleForCountry(country))
+  .filter((locale): locale is Locale => Boolean(locale && locale.pathPrefix))
+  .filter(
+    (locale, index, all) =>
+      all.findIndex((other) => other.pathPrefix === locale.pathPrefix) === index,
+  );
+
+/** hreflang value of an indexed locale: bare language for the euro stores. */
+export function hreflangOf(locale: Locale): string {
+  return locale.currency === 'EUR'
+    ? locale.language.toLowerCase()
+    : `${locale.language.toLowerCase()}-${locale.country.toUpperCase()}`;
+}
+
+/**
  * Translates a Shopify Markets link into the matching Hydrogen locale URL.
  *
  * Google Shopping (and anything else fed by the Shopify Google & YouTube app)

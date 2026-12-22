@@ -1,6 +1,11 @@
 import {getSeoMeta, type SeoConfig} from '@shopify/hydrogen';
 import {SHOP} from '~/data/shop';
-import {LANGUAGES, SUPPORTED_LOCALES} from '~/lib/i18n';
+import {
+  LANGUAGES,
+  REGIONAL_LOCALES,
+  SUPPORTED_LOCALES,
+  hreflangOf,
+} from '~/lib/i18n';
 
 interface MetaMatch {
   id: string;
@@ -63,6 +68,12 @@ export function canonicalPathname(pathname: string): string {
   if (!current) return pathname;
   // Already the language's advertised (EUR) locale.
   if (current.currency === 'EUR') return pathname;
+  // A country's own store (/en-gb in pounds, /en-us in dollars ...) is its
+  // own page: it canonicalises to itself, so Google can index and rank the
+  // UK page with UK prices for UK searches instead of the euro page.
+  if (REGIONAL_LOCALES.some((locale) => locale.pathPrefix === current.pathPrefix)) {
+    return pathname;
+  }
 
   const canonicalLocale = SUPPORTED_LOCALES.find(
     (locale) => locale.language === current.language && locale.currency === 'EUR',
@@ -201,23 +212,23 @@ export function buildMeta(
 }
 
 /**
- * hreflang alternates: one URL per LANGUAGE (its EUR locale, the same URLs
- * the sitemap advertises), plus x-default on the un-prefixed English page.
- * Currency variants are not listed — they canonicalise onto these.
+ * hreflang alternates: one URL per LANGUAGE (its EUR locale, bare language
+ * code), one per regional store (en-GB, en-US, de-CH ...), plus x-default on
+ * the un-prefixed English page — the same URLs the sitemap advertises.
+ * Other currency variants are not listed — they canonicalise onto these.
  */
 function hreflangLinks(origin: string, pathname: string, search: string) {
   if (!origin) return [];
   const prefix = localePrefixOf(pathname);
   const rest = pathname.slice(prefix.length) || '/';
   const base = rest === '/' ? '' : rest;
-  const links = LANGUAGES.map((lang) => {
-    const locale = SUPPORTED_LOCALES.find(
-      (l) => l.language === lang.code && l.currency === 'EUR',
-    );
-    if (!locale) return null;
+  const euroLocales = LANGUAGES.map((lang) =>
+    SUPPORTED_LOCALES.find((l) => l.language === lang.code && l.currency === 'EUR'),
+  ).filter((l): l is (typeof SUPPORTED_LOCALES)[number] => Boolean(l));
+  const links = [...euroLocales, ...REGIONAL_LOCALES].map((locale) => {
     const href = origin + (locale.pathPrefix || '') + (base || (locale.pathPrefix ? '' : '/')) + search;
-    return {tagName: 'link', rel: 'alternate', hrefLang: lang.code.toLowerCase(), href};
-  }).filter(Boolean);
+    return {tagName: 'link', rel: 'alternate', hrefLang: hreflangOf(locale), href};
+  });
   return [
     ...links,
     {tagName: 'link', rel: 'alternate', hrefLang: 'x-default', href: origin + (base || '/') + search},

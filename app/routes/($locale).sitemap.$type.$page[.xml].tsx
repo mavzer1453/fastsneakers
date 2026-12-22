@@ -1,6 +1,11 @@
 import type {Route} from './+types/($locale).sitemap.$type.$page[.xml]';
 import {getSitemap} from '@shopify/hydrogen';
-import {DEFAULT_LOCALE, SUPPORTED_LOCALES} from '~/lib/i18n';
+import {
+  DEFAULT_LOCALE,
+  REGIONAL_LOCALES,
+  SUPPORTED_LOCALES,
+  hreflangOf,
+} from '~/lib/i18n';
 
 const DEFAULT_SLUG =
   `${DEFAULT_LOCALE.language}-${DEFAULT_LOCALE.country}`.toLowerCase();
@@ -10,10 +15,20 @@ const DEFAULT_SLUG =
  * of the same language serve identical content, so only the EUR (default
  * currency) locale of each language is advertised to search engines.
  */
-const SITEMAP_LOCALES = SUPPORTED_LOCALES.filter(
-  (locale) => locale.currency === 'EUR',
-).map((locale) =>
+const INDEXED_LOCALES = [
+  ...SUPPORTED_LOCALES.filter((locale) => locale.currency === 'EUR'),
+  // Each country's own store (/en-gb, /en-us, /de-ch ...): own currency and
+  // prices, self-canonical, so it is advertised too.
+  ...REGIONAL_LOCALES,
+];
+const SITEMAP_LOCALES = INDEXED_LOCALES.map((locale) =>
   locale.pathPrefix ? locale.pathPrefix.slice(1) : DEFAULT_SLUG,
+);
+const HREFLANG_BY_SLUG = new Map(
+  INDEXED_LOCALES.map((locale) => [
+    locale.pathPrefix ? locale.pathPrefix.slice(1) : DEFAULT_SLUG,
+    hreflangOf(locale),
+  ]),
 );
 
 export async function loader({
@@ -63,8 +78,8 @@ export async function loader({
 function fixHreflang(xml: string): string {
   let out = xml;
   for (const slug of SITEMAP_LOCALES) {
-    const language = slug.split('-')[0];
-    out = out.replaceAll(`hreflang="${slug}"`, `hreflang="${language}"`);
+    const value = HREFLANG_BY_SLUG.get(slug) ?? slug.split('-')[0];
+    out = out.replaceAll(`hreflang="${slug}"`, `hreflang="${value}"`);
   }
   const defaultLanguage = DEFAULT_SLUG.split('-')[0];
   return out.replace(
