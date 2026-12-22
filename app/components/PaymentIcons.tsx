@@ -1,3 +1,5 @@
+import {useSelectedLocale} from '~/lib/localizedLink';
+
 /**
  * Inline SVG payment-method badges (no external images, CSP-safe).
  * Simplified marks — recognizable at badge size without shipping brand
@@ -340,12 +342,19 @@ function Twint() {
 
 /**
  * Order: express wallets, card schemes, then PayPal, Klarna and the local
- * methods. Sixteen marks: the product page wraps them 8 + 8 (see
- * .product-payments in app.css), so the ninth badge starts row two.
+ * methods. The product page wraps them 8 + 8 (see .product-payments in
+ * app.css), so the ninth badge starts row two.
+ *
+ * TWINT (22 Dec 2026, owner's request): shown only to Swiss shoppers (the
+ * CHF store: /de-ch, /fr-ch, /it-ch, /en-ch ...), and there as the first
+ * badge so it is seen at a glance. The checkout only offers TWINT in
+ * Switzerland, so other countries never see it.
  */
 export function PaymentIcons() {
+  const isSwiss = useSelectedLocale().country === 'CH';
   return (
     <div className="payment-icons" role="group" aria-label="Accepted payment methods">
+      {isSwiss ? <Twint /> : null}
       <ShopPay />
       <ApplePay />
       <GooglePay />
@@ -361,7 +370,6 @@ export function PaymentIcons() {
       <Blik />
       <MbWay />
       <MobilePay />
-      <Twint />
     </div>
   );
 }
