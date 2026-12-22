@@ -245,6 +245,53 @@ export function resolveLocaleForCountry(
 }
 
 /**
+ * First-visit guess for a real visitor: the country's store, in the
+ * visitor's own language when the country has several (Switzerland:
+ * German, French, Italian; Canada: English, French). The browser's
+ * Accept-Language decides, in its own order of preference; a language the
+ * country's store doesn't offer is skipped, and without a match the
+ * country's main language stays (German for Switzerland).
+ */
+export function resolveLocaleForVisitor(
+  countryCode: string | null | undefined,
+  acceptLanguage: string | null | undefined,
+): Locale | null {
+  const base = resolveLocaleForCountry(countryCode);
+  if (!base || !countryCode || !acceptLanguage) return base;
+  const extras = EXTRA_REGIONAL_LANGUAGES[countryCode.toUpperCase()];
+  if (!extras?.length) return base;
+
+  const allowed = [base.language, ...extras];
+  const preferred = acceptLanguage
+    .split(',')
+    .map((part, index) => {
+      const [tag, ...params] = part.trim().split(';');
+      const q = params
+        .map((p) => p.trim())
+        .find((p) => p.startsWith('q='));
+      return {
+        language: tag.split('-')[0].toUpperCase(),
+        q: q ? Number(q.slice(2)) || 0 : 1,
+        index,
+      };
+    })
+    .filter((entry) => entry.language && entry.q > 0)
+    .sort((a, b) => b.q - a.q || a.index - b.index);
+
+  const match = preferred.find((entry) =>
+    allowed.includes(entry.language as LanguageOption['code']),
+  );
+  if (!match || match.language === base.language) return base;
+
+  return (
+    SUPPORTED_LOCALES.find(
+      (locale) =>
+        locale.language === match.language && locale.currency === base.currency,
+    ) ?? base
+  );
+}
+
+/**
  * The locales that are a real regional store: for every non-euro country we
  * ship to, the locale a visitor from that country lands on (/en-gb for the
  * UK, /en-us, /de-ch, /sv-se, /tr-tr ...), plus the other official

@@ -5,7 +5,7 @@ import type {HydrogenSession} from '@shopify/hydrogen';
 import {createHydrogenRouterContext} from '~/lib/context';
 import {
   marketLinkRedirect,
-  resolveLocaleForCountry,
+  resolveLocaleForVisitor,
   SUPPORTED_LOCALES,
 } from '~/lib/i18n';
 
@@ -68,7 +68,12 @@ function getGeoRedirectUrl(
   session.set('geoLocaleChecked', '1');
 
   const country = request.headers.get('oxygen-buyer-country');
-  const target = resolveLocaleForCountry(country);
+  // Multilingual countries: a French-speaking Swiss visitor lands on
+  // /fr-ch, not on the German /de-ch (browser language decides).
+  const target = resolveLocaleForVisitor(
+    country,
+    request.headers.get('accept-language'),
+  );
   if (!target || !target.pathPrefix) return null;
 
   return target.pathPrefix + url.pathname + url.search;
