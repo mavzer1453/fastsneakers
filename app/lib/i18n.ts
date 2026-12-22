@@ -247,14 +247,36 @@ export function resolveLocaleForCountry(
 /**
  * The locales that are a real regional store: for every non-euro country we
  * ship to, the locale a visitor from that country lands on (/en-gb for the
- * UK, /en-us, /de-ch, /sv-se, /tr-tr ...). These are the pages that carry a
+ * UK, /en-us, /de-ch, /sv-se, /tr-tr ...), plus the other official
+ * languages of multilingual countries (/fr-ch, /it-ch, /fr-ca). These are the pages that carry a
  * country's own currency and prices, so each is indexed on its own URL with
  * its own hreflang (en-GB, en-US, de-CH ...). Every other non-euro
  * combination (German in pounds, Turkish in dollars ...) is nobody's
  * natural store and keeps collapsing onto its language's euro page.
  */
+/**
+ * Countries with more than one official language we write in. Their other
+ * languages are a real regional store too: a French-speaking Swiss shopper
+ * who finds us on google.ch in French must land on /fr-ch in francs, not on
+ * /fr-fr in euros (hreflang fr-CH, it-CH, fr-CA).
+ */
+const EXTRA_REGIONAL_LANGUAGES: Record<string, LanguageOption['code'][]> = {
+  CH: ['FR', 'IT'],
+  CA: ['FR'],
+};
+
 export const REGIONAL_LOCALES: Locale[] = Object.keys(SINGLE_CURRENCY_COUNTRIES)
-  .map((country) => resolveLocaleForCountry(country))
+  .flatMap((country) => [
+    resolveLocaleForCountry(country),
+    ...(EXTRA_REGIONAL_LANGUAGES[country] ?? []).map(
+      (language) =>
+        SUPPORTED_LOCALES.find(
+          (locale) =>
+            locale.language === language &&
+            locale.currency === SINGLE_CURRENCY_COUNTRIES[country],
+        ) ?? null,
+    ),
+  ])
   .filter((locale): locale is Locale => Boolean(locale && locale.pathPrefix))
   .filter(
     (locale, index, all) =>
