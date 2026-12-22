@@ -248,9 +248,11 @@ export function resolveLocaleForCountry(
  * First-visit guess for a real visitor: the country's store, in the
  * visitor's own language when the country has several (Switzerland:
  * German, French, Italian; Canada: English, French). The browser's
- * Accept-Language decides, in its own order of preference; a language the
- * country's store doesn't offer is skipped, and without a match the
- * country's main language stays (German for Switzerland).
+ * Accept-Language decides, in its own order of preference (English counts
+ * too); a language the store doesn't offer is skipped, and without a match
+ * the country's main language stays (German for Switzerland). The country
+ * itself always comes from the visitor's location, never from the browser:
+ * a French visitor in France gets /fr-fr in euros, never /fr-ch.
  */
 export function resolveLocaleForVisitor(
   countryCode: string | null | undefined,
@@ -261,7 +263,9 @@ export function resolveLocaleForVisitor(
   const extras = EXTRA_REGIONAL_LANGUAGES[countryCode.toUpperCase()];
   if (!extras?.length) return base;
 
-  const allowed = [base.language, ...extras];
+  // English too: an English-speaking visitor in Switzerland reads the
+  // English store in francs (/en-ch) rather than the German one.
+  const allowed = [...new Set([base.language, ...extras, 'EN'])];
   const preferred = acceptLanguage
     .split(',')
     .map((part, index) => {
