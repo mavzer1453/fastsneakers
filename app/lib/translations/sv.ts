@@ -690,4 +690,10 @@ export const SV: Record<string, string> = {
   "Watch & shop": "Titta och handla",
   "Straight from our feed": "Direkt från vårt flöde",
   "BOXING DAY SALE · up to {percent}% off shoes · ends in {time}": "BOXING DAY SALE · upp till {percent}% rabatt på skor · slutar om {time}",
+  "UP TO": "UPP TILL",
+  "Save up to {percent} on shoes": "Spara upp till {percent} på skor",
+  "Prices already reduced · no code needed · free shipping": "Priserna redan sänkta · ingen kod behövs · fri frakt",
+  "Shop the sale": "Handla rean",
+  "Boxing Day · ends in {time}": "Boxing Day · slutar om {time}",
+  "Boxing Day · until 28 Dec": "Boxing Day · till 28 dec",
 };

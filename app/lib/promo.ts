@@ -208,3 +208,8 @@ export function useBoxingDayCountdown(): PromoTime | null {
 
   return time;
 }
+
+/** Server-side switch for the homepage hero, read once per request. */
+export function isBoxingDayLive(now: number): boolean {
+  return windowRemaining(BOXING_DAY.startsAt, BOXING_DAY.endsAt, now) !== null;
+}

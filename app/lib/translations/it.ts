@@ -690,4 +690,10 @@ export const IT: Record<string, string> = {
   "Watch & shop": "Guarda e acquista",
   "Straight from our feed": "Direttamente dal nostro feed",
   "BOXING DAY SALE · up to {percent}% off shoes · ends in {time}": "BOXING DAY SALE · fino al {percent}% di sconto sulle scarpe · termina tra {time}",
+  "UP TO": "FINO AL",
+  "Save up to {percent} on shoes": "Risparmia fino al {percent} sulle scarpe",
+  "Prices already reduced · no code needed · free shipping": "Prezzi già scontati · nessun codice · spedizione gratuita",
+  "Shop the sale": "Scopri i saldi",
+  "Boxing Day · ends in {time}": "Boxing Day · termina tra {time}",
+  "Boxing Day · until 28 Dec": "Boxing Day · fino al 28 dic",
 };

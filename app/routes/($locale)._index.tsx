@@ -14,7 +14,12 @@ import {listingCache} from '~/lib/cache';
 import {CustomerLove, InstaStrip} from '~/components/SocialProof';
 import {useAside} from '~/components/Aside';
 import {PromoStrip} from '~/components/PromoStrip';
-import {DEALS_LIVE, isBlackFridayLive, isPromoLive} from '~/lib/promo';
+import {
+  DEALS_LIVE,
+  isBlackFridayLive,
+  isBoxingDayLive,
+  isPromoLive,
+} from '~/lib/promo';
 import {BlackFridayBar} from '~/components/BlackFridayBar';
 import {HeroCollage, type HeroPrice} from '~/components/HeroCollage';
 import {
@@ -122,7 +127,13 @@ async function loadCriticalData(_args: Route.LoaderArgs) {
   // `blackFriday` is checked per request, so the homepage returns to normal
   // by itself once the window in lib/promo.ts closes — no deploy needed.
   const now = Date.now();
-  return {promoLive: isPromoLive(now), blackFriday: isBlackFridayLive(now)};
+  return {
+    promoLive: isPromoLive(now),
+    blackFriday: isBlackFridayLive(now),
+    // Boxing Day 2026 leads the hero until 28 Dec 23:59 UK, then the brand
+    // slide is back by itself.
+    boxingDay: isBoxingDayLive(now),
+  };
 }
 
 /**
@@ -641,7 +652,9 @@ export default function Homepage() {
   const data = useLoaderData<typeof loader>();
   const heroLead = data.blackFriday
     ? ('black-friday' as const)
-    : DEALS_LIVE
+    : data.boxingDay
+      ? ('boxing-day' as const)
+      : DEALS_LIVE
       ? ('sale' as const)
       : ('brand' as const);
   return (

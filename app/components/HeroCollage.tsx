@@ -9,7 +9,12 @@ import {
   heroSrcSet,
   type HeroTile,
 } from '~/data/heroTiles';
-import {BLACK_FRIDAY} from '~/lib/promo';
+import {
+  BLACK_FRIDAY,
+  BOXING_DAY,
+  formatPromoTime,
+  useBoxingDayCountdown,
+} from '~/lib/promo';
 
 import {useLocalizedHref} from '~/lib/localizedLink';
 import {useTranslate} from '~/lib/useTranslate';
@@ -17,7 +22,7 @@ import {useTranslate} from '~/lib/useTranslate';
 export type HeroPrice = {amount: string; currencyCode: string};
 
 /** Which face the lead deals slide wears, or null for no lead slide. */
-export type HeroLead = 'black-friday' | 'sale' | 'brand' | null;
+export type HeroLead = 'black-friday' | 'boxing-day' | 'sale' | 'brand' | null;
 
 const SWIPE_THRESHOLD = 45;
 /** Trackpad travel, in wheel pixels, that counts as one deliberate swipe. */
@@ -280,6 +285,8 @@ export function HeroCollage({
                 slide.kind === 'black-friday' ? (
                   lead === 'brand' ? (
                     <BrandLeadSlide key="brand" eager={position === 0} />
+                  ) : lead === 'boxing-day' ? (
+                    <BoxingDaySlide key="boxing-day" eager={position === 0} />
                   ) : (
                     <BlackFridaySlide
                       key="black-friday"
@@ -344,6 +351,8 @@ export function HeroCollage({
                   ? t('Clip')
                   : lead === 'black-friday'
                     ? t('Black Friday')
+                    : lead === 'boxing-day'
+                      ? 'Boxing Day'
                     : lead === 'brand'
                       ? 'Fast Sneakers'
                       : t('Sale')
@@ -677,6 +686,73 @@ function BlackFridaySlide({eager, event}: {eager: boolean; event: boolean}) {
         </span>
         <span className="hero-show-cta">
           {t('Shop the deals')}
+          <span aria-hidden="true">→</span>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/**
+ * Boxing Day 2026 lead slide (23–28 Dec): the same dark street shot and
+ * layout as the Black Friday slide, linking to the Sale collection, which
+ * holds every product with a reduced (compare-at) price. The prices are
+ * really reduced on the products, so no code is needed. The clock renders on
+ * the client only (null on the server), like the announcement bar's.
+ */
+function BoxingDaySlide({eager}: {eager: boolean}) {
+  const t = useTranslate();
+  const localize = useLocalizedHref();
+  const time = useBoxingDayCountdown();
+  const percent = `${BOXING_DAY.percent}%`;
+  const [before, after = ''] = t('Save up to {percent} on shoes').split(
+    '{percent}',
+  );
+
+  return (
+    <Link
+      className="hero-show-cell is-bf"
+      to={localize('/collections/sale')}
+      prefetch="intent"
+    >
+      <img
+        className="bf-slide-photo"
+        src={BLACK_FRIDAY_IMAGE}
+        width={900}
+        height={1200}
+        alt=""
+        loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={eager ? 'high' : 'auto'}
+        decoding={eager ? 'sync' : 'async'}
+        draggable={false}
+      />
+      <span className="bf-slide-shade" aria-hidden="true" />
+      <span className="bf-slide-badge" aria-hidden="true">
+        <small>{t('UP TO')}</small>
+        <b>-{percent}</b>
+      </span>
+      <span className="bf-slide-copy">
+        <span className="bf-slide-eyebrow">
+          {time
+            ? t('Boxing Day · ends in {time}').replace(
+                '{time}',
+                formatPromoTime(time),
+              )
+            : t('Boxing Day · until 28 Dec')}
+        </span>
+        <span className="bf-slide-title notranslate" translate="no">
+          Boxing<span>Day</span>
+        </span>
+        <span className="bf-slide-sub">
+          {before}
+          <em>{percent}</em>
+          {after}
+        </span>
+        <span className="bf-slide-note">
+          {t('Prices already reduced · no code needed · free shipping')}
+        </span>
+        <span className="hero-show-cta">
+          {t('Shop the sale')}
           <span aria-hidden="true">→</span>
         </span>
       </span>

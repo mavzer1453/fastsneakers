@@ -690,4 +690,10 @@ export const TR: Record<string, string> = {
   "Watch & shop": "İzle ve alışveriş yap",
   "Straight from our feed": "Doğrudan akışımızdan",
   "BOXING DAY SALE · up to {percent}% off shoes · ends in {time}": "BOXING DAY SALE · ayakkabılarda %{percent}'e varan indirim · bitişe {time}",
+  "UP TO": "EN FAZLA",
+  "Save up to {percent} on shoes": "Ayakkabılarda {percent}'e varan indirim",
+  "Prices already reduced · no code needed · free shipping": "Fiyatlar zaten indirimli · kod gerekmez · ücretsiz kargo",
+  "Shop the sale": "İndirimleri keşfet",
+  "Boxing Day · ends in {time}": "Boxing Day · bitişe {time}",
+  "Boxing Day · until 28 Dec": "Boxing Day · 28 Aralık'a kadar",
 };
