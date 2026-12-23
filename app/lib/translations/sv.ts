@@ -689,4 +689,5 @@ export const SV: Record<string, string> = {
   "Faulty, damaged or not what you ordered? Email us photos within 14 days of delivery: we send a replacement or a full refund and cover the return shipping.": "Defekt, skadad eller fel vara? Mejla oss bilder inom 14 dagar efter leverans: vi skickar en ersättning eller full återbetalning och står för returfrakten.",
   "Watch & shop": "Titta och handla",
   "Straight from our feed": "Direkt från vårt flöde",
+  "BOXING DAY SALE · up to {percent}% off shoes · no code needed · ends in {time}": "BOXING DAY SALE · upp till {percent}% rabatt på skor · ingen kod behövs · slutar om {time}",
 };

@@ -32,6 +32,8 @@ import {
   formatPromoTime,
   usePromoCountdown,
   useBlackFridayCountdown,
+  useBoxingDayCountdown,
+  BOXING_DAY,
   BLACK_FRIDAY,
   DEALS_LIVE,
 } from '~/lib/promo';
@@ -348,8 +350,17 @@ function AnnouncementBar() {
   const [paused, setPaused] = useState(false);
   const promo = usePromoCountdown();
   const blackFriday = useBlackFridayCountdown();
+  const boxingDay = useBoxingDayCountdown();
 
   const announcements = [
+    // Boxing Day leads while its discounts run, and drops out by itself after.
+    ...(boxingDay
+      ? [
+          `🎁 ${t('BOXING DAY SALE · up to {percent}% off shoes · no code needed · ends in {time}')
+            .replace('{percent}', String(BOXING_DAY.percent))
+            .replace('{time}', formatPromoTime(boxingDay))}`,
+        ]
+      : []),
     // Black Friday leads while it runs and drops out by itself at the end.
     ...(blackFriday
       ? [

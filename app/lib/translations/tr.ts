@@ -689,4 +689,5 @@ export const TR: Record<string, string> = {
   "Faulty, damaged or not what you ordered? Email us photos within 14 days of delivery: we send a replacement or a full refund and cover the return shipping.": "Ürün kusurlu, hasarlı ya da yanlış mı? Teslimattan sonraki 14 gün içinde bize fotoğraf gönderin: yenisini gönderir veya tam iade yaparız, iade kargosunu da biz karşılarız.",
   "Watch & shop": "İzle ve alışveriş yap",
   "Straight from our feed": "Doğrudan akışımızdan",
+  "BOXING DAY SALE · up to {percent}% off shoes · no code needed · ends in {time}": "BOXING DAY SALE · ayakkabılarda %{percent}'e varan indirim · kod gerekmez · bitişe {time}",
 };
