@@ -356,7 +356,7 @@ function AnnouncementBar() {
     // Boxing Day leads while its discounts run, and drops out by itself after.
     ...(boxingDay
       ? [
-          `🎁 ${t('BOXING DAY SALE · up to {percent}% off shoes · no code needed · ends in {time}')
+          `🎁 ${t('BOXING DAY SALE · up to {percent}% off shoes · ends in {time}')
             .replace('{percent}', String(BOXING_DAY.percent))
             .replace('{time}', formatPromoTime(boxingDay))}`,
         ]

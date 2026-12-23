@@ -689,5 +689,5 @@ export const ES: Record<string, string> = {
   "Faulty, damaged or not what you ordered? Email us photos within 14 days of delivery: we send a replacement or a full refund and cover the return shipping.": "¿Defectuoso, dañado o no es lo que pediste? Envíanos fotos en un plazo de 14 días desde la entrega: te mandamos un reemplazo o el reembolso completo y cubrimos el envío de vuelta.",
   "Watch & shop": "Mira y compra",
   "Straight from our feed": "Directo de nuestro feed",
-  "BOXING DAY SALE · up to {percent}% off shoes · no code needed · ends in {time}": "BOXING DAY SALE · hasta un {percent}% de descuento en calzado · sin código · termina en {time}",
+  "BOXING DAY SALE · up to {percent}% off shoes · ends in {time}": "BOXING DAY SALE · hasta un {percent}% de descuento en calzado · termina en {time}",
 };

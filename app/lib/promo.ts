@@ -177,19 +177,18 @@ export function useBlackFridayCountdown(): PromoTime | null {
 }
 
 /**
- * Boxing Day 2026: automatic discounts in Shopify admin, no code.
- * "Boxing Day Sale – 10% off" (gid://shopify/DiscountAutomaticNode/2306561048908)
- * on shoes from EUR 130 to 229.99, and "Boxing Day Sale – 15% off"
- * (gid://shopify/DiscountAutomaticNode/2306561081676) on shoes from EUR 230.
- * The products are the smart collections intern-boxing-day-10 / -15.
+ * Boxing Day 2026: real reduced prices on the products (compare-at = the old
+ * price), no code. Shoes priced EUR 130–229.99 are 10% off, from EUR 230
+ * 15% off; clothing and shoes under EUR 130 are unchanged. Set on 23 Dec
+ * 2026 by CSV import; the old prices are restored on 29 Dec.
  *
- * These timestamps MUST match those two discounts: 25 Dec 00:00 to
- * 28 Dec 23:59:59 UK time (= UTC in winter). The bar message switches itself
- * on and off with them, no deploy needed.
+ * The bar message runs from now until 28 Dec 23:59:59 UK time (= UTC in
+ * winter) and switches itself off then, no deploy needed. If the sale is
+ * ended early or extended, change endsAt here to match.
  */
 export const BOXING_DAY = {
   percent: 15,
-  startsAt: '2026-12-25T00:00:00Z',
+  startsAt: '2026-12-23T13:00:00Z',
   endsAt: '2026-12-28T23:59:59Z',
 } as const;
 
