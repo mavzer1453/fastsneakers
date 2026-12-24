@@ -1,4 +1,6 @@
-import {Await, useLoaderData, Link} from 'react-router';
+import {Await, useLoaderData, useRouteLoaderData, Link} from 'react-router';
+import type {RootLoader} from '~/root';
+import {formatMoney} from '~/lib/shipping';
 import type {Route} from './+types/($locale)._index';
 import type {CSSProperties} from 'react';
 import {Suspense} from 'react';
@@ -1324,20 +1326,54 @@ function HerHim({products}: {products: HomeProducts}) {
   );
 }
 
+/** Round up to a tidy price: a step of 1, 2 or 5 × 10ⁿ, about a tenth of the value. */
+function niceCeil(value: number): number {
+  if (!(value > 0)) return 0;
+  const tenth = value / 10;
+  const magnitude = 10 ** Math.floor(Math.log10(tenth));
+  const step =
+    [5, 2, 1].map((m) => m * magnitude).find((candidate) => candidate <= tenth) ??
+    magnitude;
+  return Math.ceil(value / step) * step;
+}
+
 /** Price-point row: compact cards, six across — quick wins under €100. */
 function UnderHundred({products}: {products: HomeProducts}) {
+  const t = useTranslate();
+  const currency =
+    useRouteLoaderData<RootLoader>('root')?.selectedLocale?.currency ?? 'EUR';
   return (
     <Suspense fallback={null}>
       <Await resolve={products} errorElement={AWAIT_FAILED}>
         {({under100}) => {
           if (under100.length < 4) return null;
+          // The picks are chosen by their EUR price (< €100). In another
+          // currency, label and link with a round local amount that covers
+          // every pick shown, instead of a euro figure next to £/$/kr prices.
+          let title = 'Heat under €100';
+          let linkLabel = 'Shop under €100';
+          let to = '/collections/all?price_max=100';
+          if (currency !== 'EUR') {
+            const highest = Math.max(
+              ...under100.map((product) =>
+                Number(product.priceRange?.minVariantPrice?.amount ?? 0),
+              ),
+            );
+            const limit = niceCeil(highest);
+            if (limit > 0) {
+              const price = formatMoney(limit, currency);
+              title = t('Heat under {price}').replace('{price}', price);
+              linkLabel = t('Shop under {price}').replace('{price}', price);
+              to = `/collections/all?price_max=${limit}`;
+            }
+          }
           return (
             <section className="section" aria-labelledby="under-100">
               <SectionHead
-                title="Heat under €100"
+                title={title}
                 id="under-100"
-                to="/collections/all?price_max=100"
-                linkLabel="Shop under €100"
+                to={to}
+                linkLabel={linkLabel}
               />
               <div className="dense-rail">
                 <ProductsRail>

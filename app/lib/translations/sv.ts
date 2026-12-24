@@ -132,6 +132,8 @@ export const SV: Record<string, string> = {
   "Shop the look": "Handla looken",
   "Heat under €100": "Heta grejer under 100 €",
   "Shop under €100": "Handla under 100 €",
+  "Heat under {price}": "Heta grejer under {price}",
+  "Shop under {price}": "Handla under {price}",
   "Brands we stock": "Varumärken vi säljer",
   "Need help?": "Behöver du hjälp?",
   "Sizing, shipping or an order update — we've got you.": "Storlekar, frakt eller en orderuppdatering — vi fixar det.",

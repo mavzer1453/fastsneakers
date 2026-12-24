@@ -132,6 +132,8 @@ export const FR: Record<string, string> = {
   "Shop the look": "Adopter le look",
   "Heat under €100": "Coups de cœur à moins de 100 €",
   "Shop under €100": "Acheter à moins de 100 €",
+  "Heat under {price}": "Coups de cœur à moins de {price}",
+  "Shop under {price}": "Acheter à moins de {price}",
   "Brands we stock": "Marques disponibles",
   "Need help?": "Besoin d'aide ?",
   "Sizing, shipping or an order update — we've got you.": "Taille, livraison ou suivi de commande — on gère.",

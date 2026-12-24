@@ -132,6 +132,8 @@ export const TR: Record<string, string> = {
   "Shop the look": "Bu kombini keşfet",
   "Heat under €100": "100 €'nun altında öne çıkanlar",
   "Shop under €100": "100 € altını keşfet",
+  "Heat under {price}": "{price} altında öne çıkanlar",
+  "Shop under {price}": "{price} altını keşfet",
   "Brands we stock": "Sattığımız markalar",
   "Need help?": "Yardıma mı ihtiyacınız var?",
   "Sizing, shipping or an order update — we've got you.": "Beden, kargo veya sipariş güncellemesi — biz hallederiz.",
