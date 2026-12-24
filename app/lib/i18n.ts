@@ -82,7 +82,6 @@ export const CURRENCIES: CurrencyOption[] = [
   {code: 'CHF', label: 'Swiss Franc', symbol: 'CHF', country: 'CH', flag: '🇨🇭'},
   {code: 'DKK', label: 'Danish Krone', symbol: 'kr', country: 'DK', flag: '🇩🇰'},
   {code: 'SEK', label: 'Swedish Krona', symbol: 'kr', country: 'SE', flag: '🇸🇪'},
-  {code: 'NOK', label: 'Norwegian Krone', symbol: 'kr', country: 'NO', flag: '🇳🇴'},
   {code: 'PLN', label: 'Polish Złoty', symbol: 'zł', country: 'PL', flag: '🇵🇱'},
   {code: 'CZK', label: 'Czech Koruna', symbol: 'Kč', country: 'CZ', flag: '🇨🇿'},
   {code: 'HUF', label: 'Hungarian Forint', symbol: 'Ft', country: 'HU', flag: '🇭🇺'},
@@ -176,13 +175,14 @@ const EUROZONE_COUNTRIES = [
   'BG',
   // Not a euro country, but Shopify Markets prices it in EUR (its own
   // currency is not enabled). Showing BYN would promise a currency the
-  // checkout never charges. Norway left this list on 24 Dec 2026: it now has
-  // its own "Norway" market priced in NOK.
+  // checkout never charges. Norway was removed on 24 Dec 2026: we no longer
+  // ship there (import VAT would be due on delivery, against our
+  // duties-paid policy).
   'BY',
 ] as const;
 
 const SINGLE_CURRENCY_COUNTRIES: Record<string, string> = {
-  US: 'USD', GB: 'GBP', CH: 'CHF', DK: 'DKK', SE: 'SEK', NO: 'NOK',
+  US: 'USD', GB: 'GBP', CH: 'CHF', DK: 'DKK', SE: 'SEK',
   PL: 'PLN', CZ: 'CZK', HU: 'HUF', RO: 'RON', IS: 'ISK',
   RS: 'RSD', BA: 'BAM', MK: 'MKD', AL: 'ALL', MD: 'MDL',
   CA: 'CAD', AU: 'AUD', NZ: 'NZD',
