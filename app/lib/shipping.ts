@@ -201,7 +201,7 @@ const APPROX_EUR_RATES: Record<string, number> = {
   CHF: 0.94,
   DKK: 7.46,
   SEK: 11.3,
-  NOK: 11.6,
+  NOK: 10.9,
   PLN: 4.3,
   CZK: 25.2,
   HUF: 395,

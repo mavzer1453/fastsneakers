@@ -82,6 +82,7 @@ export const CURRENCIES: CurrencyOption[] = [
   {code: 'CHF', label: 'Swiss Franc', symbol: 'CHF', country: 'CH', flag: '🇨🇭'},
   {code: 'DKK', label: 'Danish Krone', symbol: 'kr', country: 'DK', flag: '🇩🇰'},
   {code: 'SEK', label: 'Swedish Krona', symbol: 'kr', country: 'SE', flag: '🇸🇪'},
+  {code: 'NOK', label: 'Norwegian Krone', symbol: 'kr', country: 'NO', flag: '🇳🇴'},
   {code: 'PLN', label: 'Polish Złoty', symbol: 'zł', country: 'PL', flag: '🇵🇱'},
   {code: 'CZK', label: 'Czech Koruna', symbol: 'Kč', country: 'CZ', flag: '🇨🇿'},
   {code: 'HUF', label: 'Hungarian Forint', symbol: 'Ft', country: 'HU', flag: '🇭🇺'},
@@ -173,14 +174,15 @@ const EUROZONE_COUNTRIES = [
   'AD', 'MC', 'SM', 'VA', 'ME', 'XK',
   // Bulgaria joined the euro on 1 Jan 2026.
   'BG',
-  // Not euro countries, but Shopify Markets prices them in EUR (their own
-  // currency is not enabled — checked 24 Sep 2026). Showing NOK/BYN here
-  // would promise a currency the checkout never charges.
-  'NO', 'BY',
+  // Not a euro country, but Shopify Markets prices it in EUR (its own
+  // currency is not enabled). Showing BYN would promise a currency the
+  // checkout never charges. Norway left this list on 24 Dec 2026: it now has
+  // its own "Norway" market priced in NOK.
+  'BY',
 ] as const;
 
 const SINGLE_CURRENCY_COUNTRIES: Record<string, string> = {
-  US: 'USD', GB: 'GBP', CH: 'CHF', DK: 'DKK', SE: 'SEK',
+  US: 'USD', GB: 'GBP', CH: 'CHF', DK: 'DKK', SE: 'SEK', NO: 'NOK',
   PL: 'PLN', CZ: 'CZK', HU: 'HUF', RO: 'RON', IS: 'ISK',
   RS: 'RSD', BA: 'BAM', MK: 'MKD', AL: 'ALL', MD: 'MDL',
   CA: 'CAD', AU: 'AUD', NZ: 'NZD',
