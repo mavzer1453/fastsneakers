@@ -7,8 +7,10 @@ import {
 } from '@shopify/hydrogen';
 import type {EntryContext} from 'react-router';
 import {seedMetaCookies} from '~/lib/meta-cookies.server';
-// Side effect: registers all six language maps for server rendering.
-import '~/lib/translations.server';
+// Registers all six language maps for server rendering (explicit call: see translations.server.ts).
+import {registerServerLanguages} from '~/lib/translations.server';
+
+registerServerLanguages();
 
 /**
  * How long React Router keeps streaming deferred loader data before it gives
