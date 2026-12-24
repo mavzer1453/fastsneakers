@@ -1,5 +1,4 @@
-import {Await, useLoaderData, useRouteLoaderData, Link} from 'react-router';
-import type {RootLoader} from '~/root';
+import {Await, useLoaderData, Link} from 'react-router';
 import {formatMoney} from '~/lib/shipping';
 import type {Route} from './+types/($locale)._index';
 import type {CSSProperties} from 'react';
@@ -1340,8 +1339,6 @@ function niceCeil(value: number): number {
 /** Price-point row: compact cards, six across — quick wins under €100. */
 function UnderHundred({products}: {products: HomeProducts}) {
   const t = useTranslate();
-  const currency =
-    useRouteLoaderData<RootLoader>('root')?.selectedLocale?.currency ?? 'EUR';
   return (
     <Suspense fallback={null}>
       <Await resolve={products} errorElement={AWAIT_FAILED}>
@@ -1353,6 +1350,8 @@ function UnderHundred({products}: {products: HomeProducts}) {
           let title = 'Heat under €100';
           let linkLabel = 'Shop under €100';
           let to = '/collections/all?price_max=100';
+          const currency =
+            under100[0]?.priceRange?.minVariantPrice?.currencyCode ?? 'EUR';
           if (currency !== 'EUR') {
             const highest = Math.max(
               ...under100.map((product) =>
