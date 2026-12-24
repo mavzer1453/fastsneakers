@@ -161,24 +161,6 @@ function Maestro() {
 }
 
 
-function Paypal() {
-  return (
-    <Badge label="PayPal">
-      <text
-        {...badgeText}
-        x="19"
-        y="15"
-        fontSize="7"
-        fontWeight="800"
-        fontStyle="italic"
-        fill="#003087"
-      >
-        Pay
-        <tspan fill="#009CDE">Pal</tspan>
-      </text>
-    </Badge>
-  );
-}
 
 function Klarna() {
   return (
@@ -259,7 +241,7 @@ function Twint() {
  * and MobilePay are switched off or unavailable in Shopify Payments, so they
  * are not shown):
  *  - everywhere: Shop Pay, Apple Pay, Google Pay, Visa, Mastercard, Maestro,
- *    UnionPay, PayPal;
+ *    UnionPay (PayPal is not used: removed 24 Dec 2026 at the owner's request);
  *  - Klarna: only where checkout offers it (KLARNA_COUNTRIES);
  *  - Bancontact: Belgium only; TWINT: Switzerland only, first in the row.
  * The country is the shopper's checkout country (geo inside the euro zone,
@@ -285,7 +267,6 @@ export function PaymentIcons() {
       <Mastercard />
       <Maestro />
       <UnionPay />
-      <Paypal />
       {KLARNA_COUNTRIES.has(country) ? <Klarna /> : null}
       {country === 'BE' ? <Bancontact /> : null}
     </div>
