@@ -144,6 +144,12 @@ export async function loader(args: Route.LoaderArgs) {
     // public; the env var can override it.
     googleAdsId: env.PUBLIC_GOOGLE_ADS_ID || 'AW-18614256810',
     selectedLocale: storefront.i18n,
+    // The shopper's country for checkout purposes (euro-zone geo wins over the
+    // euro store's nominal country), so payment badges match what checkout offers.
+    buyerCountry: buyerCountryFor(
+      storefront.i18n.country,
+      args.request.headers.get('oxygen-buyer-country'),
+    ),
     shop: getShopAnalytics({
       storefront,
       publicStorefrontId: env.PUBLIC_STOREFRONT_ID,

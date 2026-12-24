@@ -1,3 +1,5 @@
+import {useRouteLoaderData} from 'react-router';
+import type {RootLoader} from '~/root';
 import {useSelectedLocale} from '~/lib/localizedLink';
 
 /**
@@ -158,22 +160,6 @@ function Maestro() {
   );
 }
 
-function Amex() {
-  return (
-    <Badge label="American Express" bg="#2E77BC" bordered={false}>
-      <text
-        {...badgeText}
-        x="19"
-        y="15"
-        fontSize="7.5"
-        fontWeight="800"
-        fill="#fff"
-      >
-        AMEX
-      </text>
-    </Badge>
-  );
-}
 
 function Paypal() {
   return (
@@ -213,32 +199,6 @@ function Klarna() {
 
 /** iDEAL now ships co-branded with Wero, on Wero's yellow. Two lines because
     "iDEAL | wero" on one line is unreadable at 38px wide. */
-function IdealWero() {
-  return (
-    <Badge label="iDEAL | Wero" bg="#FFF48D" bordered={false}>
-      <text
-        {...badgeText}
-        x="19"
-        y="10.8"
-        fontSize="6.4"
-        fontWeight="800"
-        fill="#0A0A0A"
-      >
-        <tspan fill="#CC0066">i</tspan>DEAL
-      </text>
-      <text
-        {...badgeText}
-        x="19"
-        y="18.6"
-        fontSize="6.2"
-        fontWeight="800"
-        fill="#1D1C1C"
-      >
-        wero
-      </text>
-    </Badge>
-  );
-}
 
 function UnionPay() {
   return (
@@ -267,59 +227,8 @@ function Bancontact() {
   );
 }
 
-function Blik() {
-  return (
-    <Badge label="BLIK" bg="#000" bordered={false}>
-      <text
-        {...badgeText}
-        x="19"
-        y="15.5"
-        fontSize="8"
-        fontWeight="800"
-        fill="#fff"
-      >
-        blik
-      </text>
-    </Badge>
-  );
-}
 
-function MbWay() {
-  return (
-    <Badge label="MB WAY">
-      <text
-        {...badgeText}
-        x="19"
-        y="15"
-        fontSize="7.5"
-        fontWeight="900"
-        fill="#000"
-      >
-        MB
-        <tspan dx="1" fontSize="5.2" fontWeight="700" fill="#D6001C">
-          WAY
-        </tspan>
-      </text>
-    </Badge>
-  );
-}
 
-function MobilePay() {
-  return (
-    <Badge label="MobilePay" bg="#5A78FF" bordered={false}>
-      <text
-        {...badgeText}
-        x="19"
-        y="14.8"
-        fontSize="5.6"
-        fontWeight="800"
-        fill="#fff"
-      >
-        MobilePay
-      </text>
-    </Badge>
-  );
-}
 
 function Twint() {
   return (
@@ -345,13 +254,27 @@ function Twint() {
  * methods. The product page wraps them 8 + 8 (see .product-payments in
  * app.css), so the ninth badge starts row two.
  *
- * TWINT (22 Dec 2026, owner's request): shown only to Swiss shoppers (the
- * CHF store: /de-ch, /fr-ch, /it-ch, /en-ch ...), and there as the first
- * badge so it is seen at a glance. The checkout only offers TWINT in
- * Switzerland, so other countries never see it.
+ * Only methods the checkout really offers (checked 24 Dec 2026 country by
+ * country in the live checkout; American Express, iDEAL | Wero, BLIK, MB WAY
+ * and MobilePay are switched off or unavailable in Shopify Payments, so they
+ * are not shown):
+ *  - everywhere: Shop Pay, Apple Pay, Google Pay, Visa, Mastercard, Maestro,
+ *    UnionPay, PayPal;
+ *  - Klarna: only where checkout offers it (KLARNA_COUNTRIES);
+ *  - Bancontact: Belgium only; TWINT: Switzerland only, first in the row.
+ * The country is the shopper's checkout country (geo inside the euro zone,
+ * otherwise the store's country), from the root loader.
  */
+const KLARNA_COUNTRIES = new Set([
+  'GB', 'DK', 'DE', 'FI', 'FR', 'GR', 'IE', 'IT', 'NL', 'AT', 'PL', 'PT',
+  'RO', 'SE', 'ES', 'CZ', 'BE', 'CH',
+]);
+
 export function PaymentIcons() {
-  const isSwiss = useSelectedLocale().country === 'CH';
+  const locale = useSelectedLocale();
+  const root = useRouteLoaderData<RootLoader>('root');
+  const country = (root?.buyerCountry ?? locale.country ?? '').toUpperCase();
+  const isSwiss = country === 'CH';
   return (
     <div className="payment-icons" role="group" aria-label="Accepted payment methods">
       {isSwiss ? <Twint /> : null}
@@ -361,15 +284,10 @@ export function PaymentIcons() {
       <Visa />
       <Mastercard />
       <Maestro />
-      <Amex />
       <UnionPay />
       <Paypal />
-      <Klarna />
-      <IdealWero />
-      <Bancontact />
-      <Blik />
-      <MbWay />
-      <MobilePay />
+      {KLARNA_COUNTRIES.has(country) ? <Klarna /> : null}
+      {country === 'BE' ? <Bancontact /> : null}
     </div>
   );
 }

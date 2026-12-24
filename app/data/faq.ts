@@ -54,7 +54,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   {
     question: 'Which payment methods do you accept?',
     answer:
-      'We accept major cards (Visa, Mastercard, Maestro, American Express, UnionPay), PayPal, Klarna, Apple Pay, Google Pay and Shop Pay, plus local methods like iDEAL | Wero, Bancontact, BLIK, MB WAY, MobilePay and TWINT where available. All payments run through Shopify’s secure, SSL-encrypted checkout.',
+      'We accept major cards (Visa, Mastercard, Maestro, UnionPay), PayPal, Klarna, Apple Pay, Google Pay and Shop Pay, plus Bancontact in Belgium and TWINT in Switzerland; Klarna where available. All payments run through Shopify’s secure, SSL-encrypted checkout.',
   },
   {
     question: 'How do I use a discount code?',
