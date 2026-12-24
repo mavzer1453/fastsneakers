@@ -147,7 +147,14 @@ export function ProductItem({
   const vendor =
     cardVendor('vendor' in product ? product.vendor : undefined) ??
     split.brand;
-  const displayTitle = split.brand ? split.rest : product.title;
+  // Titles that start with the vendor itself ("Nike NOCTA Glide…" under the
+  // vendor Nike) lose that word too, so the card never reads "NIKE Nike …".
+  const splitTitle = split.brand ? split.rest : product.title;
+  const vendorPrefix = vendor
+    ? new RegExp(`^${vendor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+`, 'i')
+    : null;
+  const displayTitle =
+    (vendorPrefix && splitTitle.replace(vendorPrefix, '')) || splitTitle;
   const firstVariant =
     'firstVariant' in product ? product.firstVariant : undefined;
 
