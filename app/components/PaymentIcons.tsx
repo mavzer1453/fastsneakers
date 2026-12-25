@@ -231,19 +231,104 @@ function Twint() {
   );
 }
 
+function Blik() {
+  return (
+    <Badge label="BLIK" bg="#000" bordered={false}>
+      <text
+        {...badgeText}
+        x="19"
+        y="15.5"
+        fontSize="8"
+        fontWeight="800"
+        fill="#fff"
+      >
+        blik
+      </text>
+    </Badge>
+  );
+}
+function MbWay() {
+  return (
+    <Badge label="MB WAY">
+      <text
+        {...badgeText}
+        x="19"
+        y="15"
+        fontSize="7.5"
+        fontWeight="900"
+        fill="#000"
+      >
+        MB
+        <tspan dx="1" fontSize="5.2" fontWeight="700" fill="#D6001C">
+          WAY
+        </tspan>
+      </text>
+    </Badge>
+  );
+}
+function MobilePay() {
+  return (
+    <Badge label="MobilePay" bg="#5A78FF" bordered={false}>
+      <text
+        {...badgeText}
+        x="19"
+        y="14.8"
+        fontSize="5.6"
+        fontWeight="800"
+        fill="#fff"
+      >
+        MobilePay
+      </text>
+    </Badge>
+  );
+}
+function Bizum() {
+  return (
+    <Badge label="Bizum" bg="#05C3DD" bordered={false}>
+      <text
+        {...badgeText}
+        x="19"
+        y="15.3"
+        fontSize="7.5"
+        fontWeight="800"
+        fill="#fff"
+      >
+        bizum
+      </text>
+    </Badge>
+  );
+}
+function Satispay() {
+  return (
+    <Badge label="Satispay" bg="#F94C43" bordered={false}>
+      <text
+        {...badgeText}
+        x="19"
+        y="14.8"
+        fontSize="6"
+        fontWeight="800"
+        fill="#fff"
+      >
+        Satispay
+      </text>
+    </Badge>
+  );
+}
 /**
  * Order: express wallets, card schemes, then PayPal, Klarna and the local
  * methods. The product page wraps them 8 + 8 (see .product-payments in
  * app.css), so the ninth badge starts row two.
  *
  * Only methods the checkout really offers (checked 24 Dec 2026 country by
- * country in the live checkout; American Express, iDEAL | Wero, BLIK, MB WAY
- * and MobilePay are switched off or unavailable in Shopify Payments, so they
- * are not shown):
+ * country in the live checkout; American Express and iDEAL | Wero are switched off or
+ * unavailable in Shopify Payments, so they are not shown):
  *  - everywhere: Shop Pay, Apple Pay, Google Pay, Visa, Mastercard, Maestro,
  *    UnionPay (PayPal is not used: removed 24 Dec 2026 at the owner's request);
  *  - Klarna: only where checkout offers it (KLARNA_COUNTRIES);
- *  - Bancontact: Belgium only; TWINT: Switzerland only, first in the row.
+ *  - Bancontact: Belgium only; TWINT: Switzerland only, first in the row;
+ *  - local methods approved 25 Dec 2026 and seen in the live checkout:
+ *    Bizum (Spain), BLIK (Poland), MB WAY (Portugal), MobilePay (Denmark,
+ *    Finland), Satispay (Italy) — each only in its own country.
  * The country is the shopper's checkout country (geo inside the euro zone,
  * otherwise the store's country), from the root loader.
  */
@@ -269,6 +354,11 @@ export function PaymentIcons() {
       <UnionPay />
       {KLARNA_COUNTRIES.has(country) ? <Klarna /> : null}
       {country === 'BE' ? <Bancontact /> : null}
+      {country === 'ES' ? <Bizum /> : null}
+      {country === 'PL' ? <Blik /> : null}
+      {country === 'PT' ? <MbWay /> : null}
+      {country === 'DK' || country === 'FI' ? <MobilePay /> : null}
+      {country === 'IT' ? <Satispay /> : null}
     </div>
   );
 }
