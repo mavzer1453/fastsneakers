@@ -4895,8 +4895,11 @@ html.has-open-overlay .mini-cart {
   margin-bottom: 2rem;
   @media (min-width: 45em) {
     grid-gap: 1.5rem;
+    /* auto-fill, not auto-fit: with only one or two products (favorites,
+       a short search) the empty tracks stay, so a card keeps its normal
+       size instead of stretching across the whole page. */
     grid-template-columns: repeat(
-      auto-fit,
+      auto-fill,
       minmax(var(--grid-item-width), 1fr)
     );
   }
