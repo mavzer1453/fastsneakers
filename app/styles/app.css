@@ -15004,3 +15004,15 @@ html.header-hidden .cart-page .cart-summary-page {
     transition: none;
   }
 }
+
+/* Favorites: same card size as a collection page — two across on phones,
+   three on tablets, four on desktop — however few products are saved. */
+.favorites-page .products-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 45em) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (min-width: 64em) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
