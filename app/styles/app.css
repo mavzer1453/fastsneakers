@@ -582,7 +582,14 @@ img {
 
 /* Root grid only: an odd count would strand the last department beside an
    empty gap, so it takes the full row. Subpanels keep their tiles small. */
-.mobile-menu-tiles-root > :last-child:nth-child(odd) {
+/* Count tiles only. Hovering a NavLink (prefetch="intent") drops <link>
+   prefetch tags into this grid, so a plain :last-child:nth-child(odd)
+   stopped matching mid-hover: Staff picks snapped to half width, the cursor
+   left it, the links went, it grew back — a flicker loop (25 Dec 2026). */
+.mobile-menu-tiles-root
+  > .mobile-menu-tile:nth-child(odd of .mobile-menu-tile):not(
+    :has(~ .mobile-menu-tile)
+  ) {
   grid-column: 1 / -1;
 }
 
