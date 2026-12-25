@@ -763,8 +763,11 @@ img {
 /* Hovers keep each tile's own hue rather than snapping back to grey */
 .mobile-menu .mobile-menu-tile[data-cat]:hover,
 .mobile-menu .mobile-menu-tile[data-cat]:active {
+  /* No background here: the old `var(--tile-hover, inherit)` pointed at a
+     variable that was never set, so hover swapped the Sale and Staff picks
+     gradients for the drawer's grey — white "Sale" text vanished and Staff
+     picks flickered (reported 25 Dec 2026). Each tile keeps its own fill. */
   filter: brightness(0.96);
-  background: var(--tile-hover, inherit);
 }
 
 .mobile-menu .mobile-menu-tile[data-cat='best']:hover,
