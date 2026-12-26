@@ -490,9 +490,6 @@ export function Footer({selectedLocale}: FooterProps) {
                   String(SHOP.returnDays),
                 )}
               </li>
-              <li>
-                {t('Ships within {x}').replace('{x}', t(SHOP.shipsWithin))}
-              </li>
             </ul>
           </div>
 

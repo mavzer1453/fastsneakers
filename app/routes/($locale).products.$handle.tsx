@@ -705,18 +705,10 @@ export default function Product() {
                   </div>
                   <div className="product-service-row">
                     <TruckIcon />
-                    <span>
-                      {t('Standard delivery — {estimate}').replace(
-                        '{estimate}',
-                        t(SHOP.deliveryEstimate),
-                      )}
-                      <small>
-                        {t('Ships within {x}').replace(
-                          '{x}',
-                          t(SHOP.shipsWithin),
-                        )}
-                      </small>
-                    </span>
+                    {/* No delivery time on the product page (owner: it scares
+                        buyers off) — times stay on the shipping policy page and
+                        in the structured data for Google. */}
+                    <span>{t('Tracked to your door, every order')}</span>
                     <em>{t('Free shipping')}</em>
                   </div>
                   <div className="product-service-row">
