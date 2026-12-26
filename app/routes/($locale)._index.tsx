@@ -1213,7 +1213,7 @@ function BrandSpotlight({products}: {products: HomeProducts}) {
           return (
             <section className="section spotlight" aria-labelledby="spotlight-h">
               <div className="spotlight-media">
-                <img src="/spotlight-essentials.jpg" alt="" loading="lazy" />
+                <img src="https://cdn.shopify.com/s/files/1/1081/4613/1276/files/photo-1685464583257-66f61ea61380.jpg?v=1798273154&width=900" alt="" loading="lazy" />
                 <span className="spotlight-media-brand">Essentials</span>
               </div>
               <div className="spotlight-copy">
