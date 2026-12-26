@@ -55,8 +55,31 @@ import {listingCache, railCache} from '~/lib/cache';
  */
 const SHIPPING_COUNTRIES = [
   'BE', 'NL', 'LU', 'FR', 'DE', 'AT', 'IT', 'ES', 'PT', 'IE', 'SE', 'DK',
-  'FI', 'PL', 'CZ', 'GB', 'CH', 'NO', 'US', 'CA', 'AU', 'TR',
+  'FI', 'PL', 'CZ', 'GB', 'CH', 'US', 'CA', 'AU', 'TR',
 ];
+
+/** Each shipping country's own currency; anything not listed pays in EUR. */
+const COUNTRY_CURRENCY: Record<string, string> = {
+  GB: 'GBP', US: 'USD', CA: 'CAD', AU: 'AUD', CH: 'CHF', SE: 'SEK',
+  DK: 'DKK', PL: 'PLN', CZ: 'CZK', TR: 'TRY',
+};
+
+/**
+ * Only the shipping countries that actually pay in this page's currency.
+ *
+ * Every language/currency URL used to list ALL countries, so the EUR page
+ * told Google "this ships to the UK, US, Sweden, Switzerland… for €0". Google
+ * then created EUR offers for those countries from the crawled pages, and
+ * Merchant Center rejected ~3,000 of them as "Mismatched currency in shipping
+ * information" (26 Dec 2026). Now the EUR page only claims euro countries,
+ * the GBP page only GB, and so on. Norway is out: no longer shipped to
+ * (owner, 24 Dec 2026).
+ */
+function shippingCountriesFor(currency?: string | null): string[] {
+  return SHIPPING_COUNTRIES.filter(
+    (country) => (COUNTRY_CURRENCY[country] ?? 'EUR') === currency,
+  );
+}
 
 /**
  * Only emit a SKU Google accepts in structured data: one plain code of at
@@ -87,6 +110,7 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
   const rootData = matches.find((match) => match?.id === 'root')?.data as
     {origin?: string} | undefined;
   const origin = rootData?.origin ?? '';
+  const shipTo = shippingCountriesFor(variant?.price?.currencyCode);
 
   const jsonLd = product
     ? [
@@ -134,6 +158,8 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
                 // transit windows the shipping policy and FAQ state
                 // (SHOP.shipsWithin / SHOP.deliveryEstimate). Google asks for
                 // these on merchant listings (Search Console, 30 Nov 2026).
+                ...(shipTo.length
+                  ? {
                 shippingDetails: {
                   '@type': 'OfferShippingDetails' as const,
                   shippingRate: {
@@ -141,7 +167,7 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
                     value: 0,
                     currency: variant.price?.currencyCode,
                   },
-                  shippingDestination: SHIPPING_COUNTRIES.map((country) => ({
+                  shippingDestination: shipTo.map((country) => ({
                     '@type': 'DefinedRegion' as const,
                     addressCountry: country,
                   })),
@@ -166,7 +192,7 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
                 // by the customer.
                 hasMerchantReturnPolicy: {
                   '@type': 'MerchantReturnPolicy' as const,
-                  applicableCountry: SHIPPING_COUNTRIES,
+                  applicableCountry: shipTo,
                   returnPolicyCategory:
                     'https://schema.org/MerchantReturnFiniteReturnWindow',
                   merchantReturnDays: SHOP.returnDays,
@@ -175,6 +201,8 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
                     'https://schema.org/ReturnFeesCustomerResponsibility',
                   url: origin ? `${origin}/policies/refund-policy` : undefined,
                 },
+                    }
+                  : {}),
               }
             : undefined,
         },
