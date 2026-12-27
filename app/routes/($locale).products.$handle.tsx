@@ -44,7 +44,7 @@ import {SHOP} from '~/data/shop';
 import {CustomerLove, InstaStrip} from '~/components/SocialProof';
 import {PaymentIcons} from '~/components/PaymentIcons';
 import {TrustStories} from '~/components/TrustStories';
-import {ShopVideos} from '~/components/ShopVideos';
+import {SHOP_VIDEOS_ENABLED, ShopVideos} from '~/components/ShopVideos';
 import {KlarnaLine} from '~/components/KlarnaLine';
 import {useTranslate} from '~/lib/useTranslate';
 import {listingCache, railCache} from '~/lib/cache';
@@ -833,7 +833,7 @@ export default function Product() {
 
       {/* Vertical clips from our socials, each linking to its collection —
           first thing under the buy box, just above "Often seen with". */}
-      <ShopVideos />
+      {SHOP_VIDEOS_ENABLED && <ShopVideos />}
 
       {/* Zalando-style recommendation rails, freshly shuffled per visit */}
       <ProductRail

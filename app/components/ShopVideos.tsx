@@ -55,6 +55,13 @@ const VIDEOS: Array<{id: string; label: string; to: string}> = [
   {id: 'orders-on-the-way', label: 'Sneakers', to: '/collections/sneakers'},
 ];
 
+/**
+ * OFF (owner, 27 Dec 2026): Google flagged Outfit Rush for misrepresentation,
+ * so the TikTok / social clips are off on every store. Set to `true` to bring
+ * the clips back on the product page.
+ */
+export const SHOP_VIDEOS_ENABLED: boolean = false;
+
 export function ShopVideos() {
   const t = useTranslate();
   const sectionRef = useRef<HTMLElement>(null);
