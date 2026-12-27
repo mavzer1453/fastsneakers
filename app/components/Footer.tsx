@@ -419,8 +419,8 @@ export function Footer({selectedLocale}: FooterProps) {
             src="/fastsneaker-wordmark.svg"
             alt={SHOP.name}
             className="brand-wordmark footer-brand-wordmark"
-            width="303"
-            height="76"
+            width="265"
+            height="74"
           />
         </div>
 

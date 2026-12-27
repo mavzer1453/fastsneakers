@@ -313,8 +313,8 @@ export function Header({
               src="/fastsneaker-wordmark.svg"
               alt={SHOP.name}
               className="brand-wordmark"
-              width="303"
-              height="76"
+              width="265"
+              height="74"
             />
           </NavLink>
 

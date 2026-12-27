@@ -221,7 +221,7 @@ function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
 function MobileMenuBrand() {
   return (
     <span className="mobile-menu-brand">
-      <img src="/fastsneaker-wordmark.svg" alt="Fast Sneakers" className="brand-wordmark" width="303" height="76" />
+      <img src="/fastsneaker-wordmark.svg" alt="Fast Sneakers" className="brand-wordmark" width="265" height="74" />
     </span>
   );
 }
