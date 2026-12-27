@@ -3359,9 +3359,14 @@ html.has-open-overlay .mini-cart {
 
 .footer-legal p {
   margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: #6b6b70;
+  font-size: 0.66rem;
+  line-height: 1.45;
+  color: #8a8a8f;
+}
+
+.footer-legal a {
+  color: inherit;
+  text-decoration: none;
 }
 
 /* Policies on the left, currency pill on the right */

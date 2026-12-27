@@ -552,11 +552,19 @@ export function Footer({selectedLocale}: FooterProps) {
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
           <div className="footer-legal">
-            {/* Legal name, address and KBO/VAT live on the Legal notice page
-                only (linked in BOTTOM_LINKS below); the e-mail stays visible. */}
+            {/* Company details in fine print (owner's request 27 Dec 2026).
+                The seller's country is deliberately not shown here; the full
+                seller address stays in the Terms of Service / Legal notice. */}
             <p>
-              {SHOP.name} ·{' '}
-              <a href={`mailto:${SHOP.email}`}>{SHOP.email}</a>
+              {SHOP.legalName} ({t('trading as')} {SHOP.name}),{' '}
+              {SHOP.address.join(', ')} ·{' '}
+              <a href={`mailto:${SHOP.email}`}>{SHOP.email}</a> ·{' '}
+              {t('Company registration / VAT')}: {SHOP.vatId}
+            </p>
+            <p>
+              {t('Seller of the products')}: {SHOP.seller.name},{' '}
+              {SHOP.seller.taxId.replace(/^.*·\s*/, '')} ·{' '}
+              <a href={`mailto:${SHOP.seller.email}`}>{SHOP.seller.email}</a>
             </p>
             <p>
               {t(

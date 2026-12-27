@@ -24,6 +24,7 @@ export const SV: Record<string, string> = {
   "Good to know": "Bra att veta",
   "All collections": "Alla kollektioner",
   "Company registration / VAT": "Organisationsnummer / moms",
+  "Seller of the products": "Säljare av produkterna",
   "{name} is an independent reseller and is not affiliated with, sponsored by or authorised by the brands offered on this website.": "{name} är en oberoende återförsäljare och är inte ansluten till, sponsrad av eller auktoriserad av de varumärken som erbjuds på den här webbplatsen.",
   "Previous posts": "Föregående inlägg",
   "Next posts": "Nästa inlägg",

@@ -24,6 +24,7 @@ export const TR: Record<string, string> = {
   "Good to know": "Bilmenizde fayda var",
   "All collections": "Tüm koleksiyonlar",
   "Company registration / VAT": "Şirket sicil / KDV no",
+  "Seller of the products": "Ürünlerin satıcısı",
   "{name} is an independent reseller and is not affiliated with, sponsored by or authorised by the brands offered on this website.": "{name} bağımsız bir satıcıdır; bu sitede sunulan markalarla bağlantılı değildir, onlar tarafından desteklenmemekte veya yetkilendirilmemektedir.",
   "Previous posts": "Önceki gönderiler",
   "Next posts": "Sonraki gönderiler",

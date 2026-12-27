@@ -24,6 +24,7 @@ export const ES: Record<string, string> = {
   "Good to know": "Conviene saber",
   "All collections": "Todas las colecciones",
   "Company registration / VAT": "Registro mercantil / IVA",
+  "Seller of the products": "Vendedor de los productos",
   "{name} is an independent reseller and is not affiliated with, sponsored by or authorised by the brands offered on this website.": "{name} es un revendedor independiente y no está afiliado, patrocinado ni autorizado por las marcas que se ofrecen en este sitio web.",
   "Previous posts": "Publicaciones anteriores",
   "Next posts": "Publicaciones siguientes",
