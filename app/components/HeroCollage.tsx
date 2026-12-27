@@ -38,7 +38,46 @@ type Slide =
 /** Lead slide while Black Friday runs (the loader decides; see lib/promo). */
 const BLACK_FRIDAY_SLIDE: Slide = {kind: 'black-friday'};
 /** /public/category-sneakers.jpg — dark city shot, Jordan 1s, 900 x 1200. */
-const BLACK_FRIDAY_IMAGE = '/category-sneakers.jpg';
+/**
+ * Lead-slide artwork (Dec 2026, owner's request): a sneaker floating over a
+ * black stage with its shadow, and the brand set large behind it — in the
+ * spirit of the big sportswear sites. The PNG on Shopify's CDN has a
+ * transparent background, so no cut-out work is needed.
+ */
+const FLOATING_SHOE = {
+  src: 'https://cdn.shopify.com/s/files/1/1081/4613/1276/files/air-jordan-4-retro-military-black-1-1000.png?v=1791743621&width=900',
+  width: 900,
+  height: 540,
+  word: 'JORDAN',
+  label: 'Air Jordan 4 Military Black',
+};
+
+function FloatingShoeArt({eager}: {eager: boolean}) {
+  return (
+    <span className="bf-art" aria-hidden="true">
+      <span className="bf-art-word notranslate" translate="no">
+        {FLOATING_SHOE.word}
+      </span>
+      <span className="bf-art-stage">
+        <img
+          className="bf-art-shoe"
+          src={FLOATING_SHOE.src}
+          width={FLOATING_SHOE.width}
+          height={FLOATING_SHOE.height}
+          alt=""
+          loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager ? 'high' : 'auto'}
+          decoding={eager ? 'sync' : 'async'}
+          draggable={false}
+        />
+        <span className="bf-art-shadow" />
+      </span>
+      <span className="bf-art-label notranslate" translate="no">
+        {FLOATING_SHOE.label}
+      </span>
+    </span>
+  );
+}
 
 /** The clip sits at the midpoint, so the run stays balanced as tiles grow. */
 function slidesFor(tiles: HeroTile[], withVideo: boolean): Slide[] {
@@ -647,17 +686,7 @@ function BlackFridaySlide({eager, event}: {eager: boolean; event: boolean}) {
       to={localize(`/collections/${BLACK_FRIDAY.collection}`)}
       prefetch="intent"
     >
-      <img
-        className="bf-slide-photo"
-        src={BLACK_FRIDAY_IMAGE}
-        width={900}
-        height={1200}
-        alt=""
-        loading={eager ? 'eager' : 'lazy'}
-        fetchPriority={eager ? 'high' : 'auto'}
-        decoding={eager ? 'sync' : 'async'}
-        draggable={false}
-      />
+      <FloatingShoeArt eager={eager} />
       <span className="bf-slide-shade" aria-hidden="true" />
       <span className="bf-slide-badge" aria-hidden="true">
         <small>{t('UP TO')}</small>
@@ -715,17 +744,7 @@ function BoxingDaySlide({eager}: {eager: boolean}) {
       to={localize('/collections/sale')}
       prefetch="intent"
     >
-      <img
-        className="bf-slide-photo"
-        src={BLACK_FRIDAY_IMAGE}
-        width={900}
-        height={1200}
-        alt=""
-        loading={eager ? 'eager' : 'lazy'}
-        fetchPriority={eager ? 'high' : 'auto'}
-        decoding={eager ? 'sync' : 'async'}
-        draggable={false}
-      />
+      <FloatingShoeArt eager={eager} />
       <span className="bf-slide-shade" aria-hidden="true" />
       <span className="bf-slide-badge" aria-hidden="true">
         <small>{t('UP TO')}</small>
@@ -776,17 +795,7 @@ function BrandLeadSlide({eager}: {eager: boolean}) {
       to={localize('/collections/bestsellers')}
       prefetch="intent"
     >
-      <img
-        className="bf-slide-photo"
-        src={BLACK_FRIDAY_IMAGE}
-        width={900}
-        height={1200}
-        alt=""
-        loading={eager ? 'eager' : 'lazy'}
-        fetchPriority={eager ? 'high' : 'auto'}
-        decoding={eager ? 'sync' : 'async'}
-        draggable={false}
-      />
+      <FloatingShoeArt eager={eager} />
       <span className="bf-slide-shade" aria-hidden="true" />
       <span className="bf-slide-copy">
         <span className="bf-slide-eyebrow">
