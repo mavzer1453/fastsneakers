@@ -21,7 +21,6 @@ import type {LiveActivityItem} from '~/lib/liveActivity';
 import {useLocalizedHref} from '~/lib/localizedLink';
 import {useGuestWishlist, useIsLoggedIn} from '~/lib/wishlist';
 import {removeGuestFavorite} from '~/lib/guestWishlist';
-import {BRAND_LOCKUP} from '~/data/shop';
 import {useTranslate} from '~/lib/useTranslate';
 import {whenVisitorEngages} from '~/lib/pixels';
 import type {I18nBase} from '@shopify/hydrogen';
@@ -222,11 +221,7 @@ function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
 function MobileMenuBrand() {
   return (
     <span className="mobile-menu-brand">
-      <img src="/fastsneakers-logo.png" alt="" />
-      <span className="header-brand-name">
-        <span className="header-brand-top notranslate" translate="no">{BRAND_LOCKUP.top}</span>
-        <span className="header-brand-sub notranslate" translate="no">{BRAND_LOCKUP.sub}</span>
-      </span>
+      <img src="/fastsneaker-wordmark.svg" alt="Fast Sneakers" className="brand-wordmark" width="303" height="76" />
     </span>
   );
 }

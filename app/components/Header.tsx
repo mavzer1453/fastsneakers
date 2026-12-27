@@ -41,7 +41,7 @@ import {displayOptionName} from '~/components/QuickAdd';
 import {useLocalePrefix, useLocalizedHref} from '~/lib/localizedLink';
 import {useWishlist} from '~/lib/wishlist';
 import {splitBrandTitle} from '~/lib/brand';
-import {BRAND_LOCKUP, SHOP} from '~/data/shop';
+import {SHOP} from '~/data/shop';
 import {brandLogoFor, menuImageFor} from '~/data/menuImages';
 
 /**
@@ -299,16 +299,12 @@ export function Header({
             end
           >
             <img
-              src="/fastsneakers-logo.png"
-              alt=""
-              className="header-brand-logo"
-              width="280"
-              height="219"
+              src="/fastsneaker-wordmark.svg"
+              alt={SHOP.name}
+              className="brand-wordmark"
+              width="303"
+              height="76"
             />
-            <span className="header-brand-name">
-              <span className="header-brand-top notranslate" translate="no">{BRAND_LOCKUP.top}</span>
-              <span className="header-brand-sub notranslate" translate="no">{BRAND_LOCKUP.sub}</span>
-            </span>
           </NavLink>
 
           <HeaderSearch

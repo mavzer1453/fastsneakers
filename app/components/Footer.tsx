@@ -6,7 +6,7 @@ import {
 } from '~/components/CountrySelector';
 import {PaymentIcons} from '~/components/PaymentIcons';
 import {useLocalizedHref} from '~/lib/localizedLink';
-import {BRAND_LOCKUP, SHOP} from '~/data/shop';
+import {SHOP} from '~/data/shop';
 import {useTranslate} from '~/lib/useTranslate';
 import {rememberIdentity} from '~/lib/identity';
 
@@ -416,16 +416,12 @@ export function Footer({selectedLocale}: FooterProps) {
       <div className="footer-inner">
         <div className="footer-brand">
           <img
-            src="/fastsneakers-logo.png"
-            alt=""
-            className="header-brand-logo footer-brand-logo"
-            width="280"
-            height="219"
+            src="/fastsneaker-wordmark.svg"
+            alt={SHOP.name}
+            className="brand-wordmark footer-brand-wordmark"
+            width="303"
+            height="76"
           />
-          <span className="header-brand-name">
-            <span className="header-brand-top notranslate" translate="no">{BRAND_LOCKUP.top}</span>
-            <span className="header-brand-sub notranslate" translate="no">{BRAND_LOCKUP.sub}</span>
-          </span>
         </div>
 
         <div className="footer-columns">

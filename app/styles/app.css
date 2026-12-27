@@ -1675,6 +1675,27 @@ button.reset:hover:not(:has(> *)) {
   height: 46px;
 }
 
+/* Pill wordmark (Dec 2026) — replaces the icon + two-line text lockup. */
+.brand-wordmark {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.footer-brand-wordmark {
+  height: 42px;
+}
+
+.mobile-menu-brand .brand-wordmark {
+  height: 30px;
+}
+
+@media (max-width: 47.99em) {
+  .header-brand .brand-wordmark {
+    height: 28px;
+  }
+}
+
 /* Two-line wordmark: "Fast" large, "Sneakers" small underneath */
 .header-brand-name {
   font-family: var(--font-brand);
