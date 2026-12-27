@@ -290,8 +290,19 @@ export function Header({
       <AnnouncementBar />
       <header className="header" ref={headerRef}>
         <div className="header-main" ref={mainRowRef}>
-          {/* Mobile burger sits on the left, next to the logo (hidden ≥48em) */}
-          <HeaderMenuMobileToggle />
+          {/* Left group: burger (side menu) + search. On phones the wrapper
+              is `display: contents`, so the row stays burger · logo · icons
+              with the search bar dropping below when the magnifier is tapped.
+              On desktop it is the left column: burger, then a magnifier that
+              slides the search field open on hover or click. */}
+          <div className="header-left">
+            <HeaderMenuMobileToggle />
+            <HeaderSearch
+              isOpen={searchOpen}
+              formRef={searchFormRef}
+              onClose={closeSearch}
+            />
+          </div>
           <NavLink
             prefetch="intent"
             to={localize('/')}
@@ -306,12 +317,6 @@ export function Header({
               height="76"
             />
           </NavLink>
-
-          <HeaderSearch
-            isOpen={searchOpen}
-            formRef={searchFormRef}
-            onClose={closeSearch}
-          />
 
           <HeaderCtas
             isLoggedIn={isLoggedIn}
@@ -550,7 +555,9 @@ function HeaderSearch({
       ref={formRef}
       method="get"
       action={searchAction}
-      className={`header-search${isOpen ? ' is-open' : ''}`}
+      className={`header-search${isOpen ? ' is-open' : ''}${
+        term.trim() ? ' has-term' : ''
+      }`}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
           cancelPendingSuggest();
@@ -576,7 +583,18 @@ function HeaderSearch({
           if (term.trim() && predictive) setShowSuggest(true);
         }}
       />
-      <button type="submit" aria-label={t('Search')}>
+      <button
+        type="submit"
+        aria-label={t('Search')}
+        onClick={(event) => {
+          // Empty field: the magnifier opens the field instead of
+          // submitting a blank search.
+          if (!term.trim()) {
+            event.preventDefault();
+            inputRef.current?.focus();
+          }
+        }}
+      >
         <svg
           width="18"
           height="18"
