@@ -15383,6 +15383,11 @@ html.header-hidden .cart-page .cart-summary-page {
   .size-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  /* "38 EU (Narrow)" / "(Breed)" don't fit a phone tile on one line. */
+  .size-tile-sub {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .size-tile-main {
     font-size: 0.88rem;
   }
