@@ -11,7 +11,9 @@ import {Link} from 'react-router';
 import {useAside} from './Aside';
 import {useLocalePrefix} from '~/lib/localizedLink';
 import {splitBrandTitle} from '~/lib/brand';
-import {displayOptionName} from '~/components/QuickAdd';
+import {displayOptionName, isSizeOption} from '~/components/QuickAdd';
+import {useSizeUnit} from '~/components/SizeUnitSwitcher';
+import {chartForTitle, convertedSize} from '~/lib/sizes';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 
 export type CartLine = OptimisticCartLine<CartApiQueryFragment>;
@@ -46,6 +48,15 @@ export function CartLineItem({
   const lineItemChildren = childrenMap[id];
   const childrenLabelId = `cart-line-children-${id}`;
   const {brand, rest} = splitBrandTitle(product.title);
+  // Same scale the shopper picked on the product page (US/UK by country by
+  // default), with the EU size the line really is in brackets. Display only:
+  // the line, variant and checkout keep the EU size.
+  const sizeUnit = useSizeUnit();
+  const sizeText = (name: string, value: string) => {
+    if (!isSizeOption(name)) return value;
+    const alt = convertedSize(value, sizeUnit, chartForTitle(product.title));
+    return alt ? `${alt} (${value})` : value;
+  };
 
   const handleLinkClick = () => {
     if (layout === 'aside') close();
@@ -173,7 +184,8 @@ export function CartLineItem({
               .filter((option) => option.value !== 'Default Title')
               .map((option) => (
                 <li key={option.name}>
-                  {optionLabel(option.name)}: {option.value}
+                  {optionLabel(option.name)}:{' '}
+                  {sizeText(option.name, option.value)}
                 </li>
               ))}
           </ul>
