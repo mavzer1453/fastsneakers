@@ -10,16 +10,8 @@ import {
   useLocation,
 } from 'react-router';
 import {BsBasket3} from 'react-icons/bs';
-import {
-  CartForm,
-  Image,
-  Money,
-  type CartViewPayload,
-  type I18nBase,
-  type OptimisticCart,
-  useAnalytics,
-  useOptimisticCart,
-} from '@shopify/hydrogen';
+import {CartForm, Image, type CartViewPayload, type I18nBase, type OptimisticCart, useAnalytics, useOptimisticCart} from '@shopify/hydrogen';
+import {Money} from '~/components/Money';
 import type {HeaderQuery, CartApiQueryFragment} from 'storefrontapi.generated';
 import type {PredictiveSearchReturn} from '~/lib/search';
 import {useAside} from '~/components/Aside';

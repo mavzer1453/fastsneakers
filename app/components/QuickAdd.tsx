@@ -1,7 +1,8 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {Link} from 'react-router';
-import {Image, Money} from '@shopify/hydrogen';
+import {Image} from '@shopify/hydrogen';
+import {Money} from '~/components/Money';
 import {BsBasket3} from 'react-icons/bs';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAddedToCart} from '~/components/AddedToCart';

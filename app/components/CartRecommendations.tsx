@@ -1,4 +1,4 @@
-import {Money} from '@shopify/hydrogen';
+import {Money} from '~/components/Money';
 import {useEffect, useRef, useState} from 'react';
 import {Link, useFetcher} from 'react-router';
 

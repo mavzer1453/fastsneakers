@@ -6,11 +6,8 @@ import {
 } from 'react-router';
 import type {Route} from './+types/($locale).account.orders._index';
 import {useRef} from 'react';
-import {
-  Money,
-  getPaginationVariables,
-  flattenConnection,
-} from '@shopify/hydrogen';
+import {getPaginationVariables, flattenConnection} from '@shopify/hydrogen';
+import {Money} from '~/components/Money';
 import {
   buildOrderSearchQuery,
   parseOrderFilters,

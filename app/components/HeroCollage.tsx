@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {Link} from 'react-router';
-import {Money} from '@shopify/hydrogen';
+import {Money} from '~/components/Money';
 import {
   HERO_TILES,
   HERO_VIDEO,

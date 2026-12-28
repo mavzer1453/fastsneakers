@@ -1,6 +1,7 @@
 import {useMemo, useRef, useState} from 'react';
 import {Link, useLocation} from 'react-router';
-import {Image, Money} from '@shopify/hydrogen';
+import {Image} from '@shopify/hydrogen';
+import {Money} from '~/components/Money';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import {useVariantUrl} from '~/lib/variants';
 import {useLocalizedHref} from '~/lib/localizedLink';

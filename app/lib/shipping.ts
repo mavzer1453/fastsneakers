@@ -238,7 +238,13 @@ export function approxFromEur(amountEur: number, currencyCode: string): number {
 /** Locale-correct money string for any of our display currencies. */
 export function formatMoney(amount: number, currencyCode: string): string {
   try {
-    return new Intl.NumberFormat('en', {
+    // Comma-decimal currencies in their own notation ("33 600 Ft"), as
+    // <Money> does; see components/Money.tsx.
+    const native: Record<string, string> = {
+      HUF: 'hu-HU', ISK: 'is-IS', CZK: 'cs-CZ', RSD: 'sr-Latn-RS',
+      MKD: 'mk-MK', ALL: 'sq-AL',
+    };
+    return new Intl.NumberFormat(native[currencyCode] ?? 'en', {
       style: 'currency',
       currency: currencyCode,
       maximumFractionDigits: amount % 1 === 0 ? 0 : 2,

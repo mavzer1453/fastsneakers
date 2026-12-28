@@ -1,5 +1,6 @@
 import {Link, useNavigate} from 'react-router';
-import {Money, type MappedProductOptions} from '@shopify/hydrogen';
+import {type MappedProductOptions} from '@shopify/hydrogen';
+import {Money} from '~/components/Money';
 import type {
   Maybe,
   MoneyV2,

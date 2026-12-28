@@ -1,6 +1,7 @@
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import type {CartLayout} from '~/components/CartMain';
-import {Money, useAnalytics, type OptimisticCart} from '@shopify/hydrogen';
+import {useAnalytics, type OptimisticCart} from '@shopify/hydrogen';
+import {Money} from '~/components/Money';
 import {readCookie, TTCLID_COOKIE} from '~/lib/tiktok';
 import {useId} from 'react';
 import {PaymentIcons} from '~/components/PaymentIcons';
