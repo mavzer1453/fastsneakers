@@ -259,6 +259,9 @@ export interface SizeChart {
  * smoothing any of it would make the chart wrong.
  */
 const NIKE_ROWS: SneakerSizeRow[] = [
+  // 35 / 35.5 added 28 Dec 2026 so a first size below 36 still converts.
+  {eu: '35', men: {us: 3, uk: 2.5, cm: 22}, women: {us: 4.5, uk: 2, cm: 21.5}},
+  {eu: '35.5', men: {us: 3.5, uk: 3, cm: 22.5}, women: {us: 5, uk: 2.5, cm: 22}},
   {eu: '36', men: {us: 4, uk: 3.5, cm: 23}, women: {us: 5.5, uk: 3, cm: 22.5}},
   {
     eu: '36.5',
@@ -377,6 +380,8 @@ const NIKE_ROWS: SneakerSizeRow[] = [
  * row lower here than on adidas.com.
  */
 const ADIDAS_ROWS: SneakerSizeRow[] = [
+  {eu: '35', men: {us: 3, uk: 2.5, cm: 21.5}, women: {us: 4}},
+  {eu: '35.5', men: {us: 3.5, uk: 3, cm: 21.5}, women: {us: 4.5}},
   {eu: '36', men: {us: 4, uk: 3.5, cm: 22}, women: {us: 5}},
   {
     eu: '36 2/3',
@@ -464,56 +469,60 @@ const ADIDAS_ROWS: SneakerSizeRow[] = [
  * Nike's, and where the two brands share a number they often disagree — a New
  * Balance EU 41.5 is a US 8, the same US size Nike calls EU 41.
  *
- * Like adidas, US to UK is half a size and men's to women's US is one size.
+ * Like adidas, US to UK is half a size. Men's to women's US is one and a
+ * half sizes (28 Dec 2026, per New Balance's own unisex chart: M4 / W5.5 =
+ * EU 36); it was one size here before, which sold women half a size small.
  *
  * Cross-checked against two independent publications of New Balance's chart:
  * Solereview and Kohl's, which agree on every row including foot length.
  */
 const NEW_BALANCE_ROWS: SneakerSizeRow[] = [
-  {eu: '36', men: {us: 4, uk: 3.5, cm: 22}, women: {us: 5}},
-  {eu: '37', men: {us: 4.5, uk: 4, cm: 22.5}, women: {us: 5.5}},
+  {eu: '34.5', men: {us: 3, uk: 2.5, cm: 21.5}, women: {us: 4.5}},
+  {eu: '35', match: [35, 35.5], men: {us: 3.5, uk: 3, cm: 22}, women: {us: 5}},
+  {eu: '36', men: {us: 4, uk: 3.5, cm: 22}, women: {us: 5.5}},
+  {eu: '37', men: {us: 4.5, uk: 4, cm: 22.5}, women: {us: 6}},
   {
     eu: '37.5',
     match: [37.5, 36.5],
     men: {us: 5, uk: 4.5, cm: 23},
-    women: {us: 6},
+    women: {us: 6.5},
   },
-  {eu: '38', men: {us: 5.5, uk: 5, cm: 23.5}, women: {us: 6.5}},
-  {eu: '38.5', men: {us: 6, uk: 5.5, cm: 24}, women: {us: 7}},
-  {eu: '39.5', men: {us: 6.5, uk: 6, cm: 24.5}, women: {us: 7.5}},
-  {eu: '40', match: [40, 39], men: {us: 7, uk: 6.5, cm: 25}, women: {us: 8}},
-  {eu: '40.5', men: {us: 7.5, uk: 7, cm: 25.5}, women: {us: 8.5}},
-  {eu: '41.5', men: {us: 8, uk: 7.5, cm: 26}, women: {us: 9}},
+  {eu: '38', men: {us: 5.5, uk: 5, cm: 23.5}, women: {us: 7}},
+  {eu: '38.5', men: {us: 6, uk: 5.5, cm: 24}, women: {us: 7.5}},
+  {eu: '39.5', men: {us: 6.5, uk: 6, cm: 24.5}, women: {us: 8}},
+  {eu: '40', match: [40, 39], men: {us: 7, uk: 6.5, cm: 25}, women: {us: 8.5}},
+  {eu: '40.5', men: {us: 7.5, uk: 7, cm: 25.5}, women: {us: 9}},
+  {eu: '41.5', men: {us: 8, uk: 7.5, cm: 26}, women: {us: 9.5}},
   {
     eu: '42',
     match: [42, 41],
     men: {us: 8.5, uk: 8, cm: 26.5},
-    women: {us: 9.5},
+    women: {us: 10},
   },
-  {eu: '42.5', men: {us: 9, uk: 8.5, cm: 27}, women: {us: 10}},
-  {eu: '43', men: {us: 9.5, uk: 9, cm: 27.5}, women: {us: 10.5}},
-  {eu: '44', men: {us: 10, uk: 9.5, cm: 28}, women: {us: 11}},
+  {eu: '42.5', men: {us: 9, uk: 8.5, cm: 27}, women: {us: 10.5}},
+  {eu: '43', men: {us: 9.5, uk: 9, cm: 27.5}, women: {us: 11}},
+  {eu: '44', men: {us: 10, uk: 9.5, cm: 28}, women: {us: 11.5}},
   {
     eu: '44.5',
     match: [44.5, 43.5],
     men: {us: 10.5, uk: 10, cm: 28.5},
-    women: {us: 11.5},
+    women: {us: 12},
   },
-  {eu: '45', men: {us: 11, uk: 10.5, cm: 29}, women: {us: 12}},
-  {eu: '45.5', men: {us: 11.5, uk: 11, cm: 29.5}, women: {us: 12.5}},
+  {eu: '45', men: {us: 11, uk: 10.5, cm: 29}, women: {us: 12.5}},
+  {eu: '45.5', men: {us: 11.5, uk: 11, cm: 29.5}, women: {us: 13}},
   {
     eu: '46.5',
     match: [46.5, 46.6],
     men: {us: 12, uk: 11.5, cm: 30},
-    women: {us: 13},
+    women: {us: 13.5},
   },
   {
     eu: '47',
     match: [47, 46],
     men: {us: 12.5, uk: 12, cm: 30.5},
-    women: {us: 13.5},
+    women: {us: 14},
   },
-  {eu: '47.5', men: {us: 13, uk: 12.5, cm: 31}, women: {us: 14}},
+  {eu: '47.5', men: {us: 13, uk: 12.5, cm: 31}, women: {us: 14.5}},
 ];
 
 /**
@@ -537,6 +546,8 @@ const NEW_BALANCE_ROWS: SneakerSizeRow[] = [
  * Onitsuka Tiger is ASICS and ships on the same grid.
  */
 const ASICS_ROWS: SneakerSizeRow[] = [
+  {eu: '35', men: {us: 3, uk: 2, cm: 21.5}, women: {us: 4.5, uk: 2.5}},
+  {eu: '35.5', men: {us: 3.5, uk: 2.5, cm: 22}, women: {us: 5, uk: 3}},
   {eu: '36', men: {us: 4, uk: 3, cm: 22.5}, women: {us: 5.5, uk: 3.5}},
   {eu: '37', men: {us: 4.5, uk: 3.5, cm: 23}, women: {us: 6, uk: 4}},
   {eu: '37.5', men: {us: 5, uk: 4, cm: 23.5}, women: {us: 6.5, uk: 4.5}},
@@ -575,6 +586,8 @@ const ASICS_ROWS: SneakerSizeRow[] = [
  * calls EU 37 a US 5. One merged table would have to be wrong for one of them.
  */
 const VANS_ROWS: SneakerSizeRow[] = [
+  {eu: '34.5', men: {us: 3.5, uk: 2.5, cm: 21.5}, women: {us: 5}},
+  {eu: '35', men: {us: 4, uk: 3, cm: 22}, women: {us: 5.5}},
   {eu: '36', men: {us: 4.5, uk: 3.5, cm: 22.5}, women: {us: 6}},
   {eu: '36.5', men: {us: 5, uk: 4, cm: 23}, women: {us: 6.5}},
   {eu: '37', men: {us: 5.5, uk: 4.5, cm: 23.5}, women: {us: 7}},
@@ -711,6 +724,7 @@ const CONVERSE_ROWS: SneakerSizeRow[] = [
  * is the reliable column for UGG.
  */
 const UGG_ROWS: SneakerSizeRow[] = [
+  {eu: '35', men: {us: 3, uk: 2, cm: 21.5}, women: {us: 4}},
   {eu: '36', men: {us: 4, uk: 3, cm: 22}, women: {us: 5}},
   {eu: '36.5', men: {us: 4.5, uk: 3.5, cm: 22.5}, women: {us: 5.5}},
   {eu: '37', men: {us: 5, uk: 4, cm: 23}, women: {us: 6}},
@@ -743,6 +757,9 @@ const UGG_ROWS: SneakerSizeRow[] = [
     men: {us: 12, uk: 11, cm: 30},
     women: {us: 13},
   },
+  // EU 46 placed 28 Dec 2026 on UGG's men's US 13 (UK 12), so it no longer
+  // shows as a bare EU size between converted ones.
+  {eu: '46', men: {us: 13, uk: 12, cm: 30.5}, women: {us: 14}},
   {eu: '47', men: {us: 13, uk: 12, cm: 31}, women: {us: 14}},
 ];
 
@@ -756,6 +773,8 @@ const UGG_ROWS: SneakerSizeRow[] = [
  * US to UK is a full size, as on the ASICS chart, not the half Nike uses.
  */
 const SAUCONY_ROWS: SneakerSizeRow[] = [
+  {eu: '35', men: {us: 3, uk: 2, cm: 21}, women: {us: 4.5}},
+  {eu: '35.5', men: {us: 3.5, uk: 2.5, cm: 21.5}, women: {us: 5}},
   {eu: '36', men: {us: 4, uk: 3, cm: 22}, women: {us: 5.5}},
   {eu: '37', men: {us: 4.5, uk: 3.5, cm: 22.5}, women: {us: 6}},
   {eu: '37.5', men: {us: 5, uk: 4, cm: 23}, women: {us: 6.5}},
@@ -921,6 +940,8 @@ const CROCS_ROWS: SneakerSizeRow[] = [
  * an approximation.
  */
 const STANDARD_ROWS: SneakerSizeRow[] = [
+  {eu: '35', men: {us: 3, uk: 2.5, cm: 22}, women: {us: 4.5}},
+  {eu: '35.5', men: {us: 3.5, uk: 3, cm: 22.5}, women: {us: 5}},
   {eu: '36', men: {us: 4, uk: 3.5, cm: 23}, women: {us: 5.5}},
   {eu: '36.5', men: {us: 4.5, uk: 4, cm: 23.5}, women: {us: 6}},
   {eu: '37', men: {us: 4.5, uk: 4, cm: 23.5}, women: {us: 6}},
@@ -1114,10 +1135,18 @@ const NEW_BALANCE_KIDS_ROWS: SneakerSizeRow[] = [
  * UGG's own notation is T then K; normalised to C then Y like the rest.
  */
 const UGG_KIDS_ROWS: SneakerSizeRow[] = [
+  // Toddler sizes added 28 Dec 2026 (UGG toddler chart: 6 = 22.5, 7 = 23.5,
+  // 10 = 27, 11 = 28, 12.5 = 29.5) so they no longer show as bare EU sizes.
+  {eu: '22', match: [22, 22.5], kidsUs: '6C', men: {us: 6, uk: 5, cm: 13}},
+  {eu: '23', kidsUs: '6.5C', men: {us: 6.5, uk: 5.5, cm: 13.5}},
+  {eu: '23.5', match: [23.5, 24], kidsUs: '7C', men: {us: 7, uk: 6, cm: 14}},
   {eu: '25', kidsUs: '8C', men: {us: 8, uk: 7, cm: 15}},
   {eu: '26', kidsUs: '9C', men: {us: 9, uk: 8, cm: 16}},
+  {eu: '27', kidsUs: '10C', men: {us: 10, uk: 9, cm: 16.5}},
   {eu: '27.5', kidsUs: '10C', men: {us: 10, uk: 9, cm: 17}},
+  {eu: '28', kidsUs: '11C', men: {us: 11, uk: 10, cm: 17}},
   {eu: '28.5', kidsUs: '11C', men: {us: 11, uk: 10, cm: 17.5}},
+  {eu: '29.5', kidsUs: '12.5C', men: {us: 12.5, uk: 11.5, cm: 18}},
   {eu: '30', kidsUs: '12C', men: {us: 12, uk: 11, cm: 18.5}},
   {eu: '31', kidsUs: '13C', men: {us: 13, uk: 12, cm: 19.5}},
   {eu: '32.5', kidsUs: '1Y', men: {us: 14, uk: 13, cm: 20}},
