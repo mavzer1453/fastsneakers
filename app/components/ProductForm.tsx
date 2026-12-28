@@ -1,4 +1,3 @@
-import {useEffect, useRef, useState} from 'react';
 import {Link, useNavigate} from 'react-router';
 import {Money, type MappedProductOptions} from '@shopify/hydrogen';
 import type {
@@ -225,10 +224,12 @@ function SizePrice({
 }
 
 /**
- * Custom size dropdown: the trigger looks like the Zalando "Choose size"
- * box, and the open panel is a site-styled card (rounded, shadowed, hover
- * rows) instead of the browser's native select popup. Sold-out sizes stay
- * visible but disabled.
+ * Size grid (28 Dec 2026, replaces the Zalando-style dropdown): every size is
+ * a tile, like Mera Fashion. The shopper's own scale is the big number (US 10
+ * for a US shopper, see useSizeUnit's country default) and the EU size we
+ * stock sits small underneath. Sold-out sizes stay visible but greyed out.
+ * Sizes are priced individually, so a tile shows its price only when the
+ * prices on this product actually differ.
  */
 function SizeDropdown({
   option,
@@ -246,32 +247,19 @@ function SizeDropdown({
   chart: SizeChart;
 }) {
   const t = useTranslate();
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
   const sizeUnit = useSizeUnit();
-  const selected = option.optionValues.find((value) => value.selected);
-  const altFor = (name: string) =>
+  const converted = (name: string) =>
     convertible ? convertedSize(name, sizeUnit, chart) : null;
-
-  // Close when clicking anywhere outside, or with Escape.
-  useEffect(() => {
-    if (!open) return;
-    function onPointerDown(event: PointerEvent) {
-      if (!wrapRef.current?.contains(event.target as Node)) setOpen(false);
-    }
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false);
-    }
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
+  const prices = new Set(
+    option.optionValues
+      .filter((value) => value.exists)
+      .map((value) => sizePrice(value)?.amount)
+      .filter(Boolean),
+  );
+  const pricesDiffer = prices.size > 1;
 
   return (
-    <div className="product-options" ref={wrapRef}>
+    <div className="product-options">
       <div className="product-options-head">
         <h5>{t(displayOptionName(option.name))}</h5>
         <Link
@@ -285,81 +273,35 @@ function SizeDropdown({
       {convertible ? (
         <SizeUnitSwitcher kids={chart.audience === 'kids'} />
       ) : null}
-      <div className="size-dd">
-        <button
-          type="button"
-          className={`size-dd-trigger${open ? ' is-open' : ''}${
-            selected ? '' : ' is-placeholder'
-          }`}
-          aria-haspopup="listbox"
-          aria-expanded={open}
-          onClick={() => setOpen((current) => !current)}
-        >
-          <span>
-            {selected ? selected.name : t('Choose size')}
-            {selected && altFor(selected.name) ? (
-              <em className="size-dd-alt"> · {altFor(selected.name)}</em>
-            ) : null}
-            {selected && selected.available && sizePrice(selected) ? (
-              <em className="size-dd-alt">
-                {' · '}
-                <SizePrice value={selected} />
-              </em>
-            ) : null}
-            {selected && !selected.available ? (
-              <em className="size-dd-soldout"> — sold out</em>
-            ) : null}
-          </span>
-          <svg
-            className={`size-dd-caret${open ? ' is-open' : ''}`}
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            aria-hidden="true"
-          >
-            <path
-              d="m5 9 7 7 7-7"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-        {open ? (
-          <div className="size-dd-panel" role="listbox" aria-label={t('Sizes')}>
-            {option.optionValues.map((value) => (
-              <button
-                key={value.name}
-                type="button"
-                role="option"
-                aria-selected={value.selected}
-                disabled={!value.exists}
-                className={`size-dd-row${
-                  value.selected ? ' is-selected' : ''
-                }${value.available ? '' : ' is-unavailable'}`}
-                onClick={() => {
-                  setOpen(false);
-                  onPick(value);
-                }}
-              >
-                <span className="size-dd-check" aria-hidden="true">
-                  {value.selected ? '✓' : ''}
-                </span>
-                <span className="size-dd-label">{value.name}</span>
-                {altFor(value.name) ? (
-                  <span className="size-dd-alt">{altFor(value.name)}</span>
-                ) : null}
-                {!value.available ? (
-                  <span className="size-dd-note">{t('Sold out')}</span>
-                ) : (
-                  <SizePrice value={value} className="size-dd-price" />
-                )}
-              </button>
-            ))}
-          </div>
-        ) : null}
+      <div className="size-grid" role="group" aria-label={t('Sizes')}>
+        {option.optionValues.map((value) => {
+          const alt = converted(value.name);
+          // Shopper's scale first, the EU size we stock underneath.
+          const main = alt ?? value.name;
+          const sub = alt ? value.name : null;
+          return (
+            <button
+              key={value.name}
+              type="button"
+              aria-pressed={value.selected}
+              aria-label={alt ? `${alt} (${value.name})` : value.name}
+              disabled={!value.exists}
+              className={`size-tile${value.selected ? ' is-selected' : ''}${
+                value.available ? '' : ' is-unavailable'
+              }`}
+              onClick={() => onPick(value)}
+            >
+              <span className="size-tile-main">{main}</span>
+              {sub ? <span className="size-tile-sub">{sub}</span> : null}
+              {pricesDiffer && value.available ? (
+                <SizePrice value={value} className="size-tile-price" />
+              ) : null}
+              {!value.available ? (
+                <span className="size-tile-sub">{t('Sold out')}</span>
+              ) : null}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

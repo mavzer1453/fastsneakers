@@ -433,9 +433,10 @@ function QuickAddSheet({
                           }))
                         }
                       >
-                        <span className="size-value-main">{value.name}</span>
+                        {/* Shopper's scale first, the EU size underneath. */}
+                        <span className="size-value-main">{alt ?? value.name}</span>
                         {alt ? (
-                          <span className="size-value-alt">{alt}</span>
+                          <span className="size-value-alt">{value.name}</span>
                         ) : null}
                         {showPrice && state.price ? (
                           <span className="size-value-price">

@@ -1,4 +1,5 @@
 import {useEffect, useSyncExternalStore} from 'react';
+import {useRouteLoaderData} from 'react-router';
 import type {SizeUnit} from '~/lib/sizes';
 import {useTranslate} from '~/lib/useTranslate';
 
@@ -34,7 +35,8 @@ function isSizeUnit(value: string): value is SizeUnit {
   return (SIZE_UNITS as string[]).includes(value);
 }
 
-let currentUnit: SizeUnit = 'EU';
+// null = the shopper has not picked a scale yet; the country default applies.
+let currentUnit: SizeUnit | null = null;
 let restored = false;
 const listeners = new Set<() => void>();
 
@@ -49,14 +51,26 @@ function subscribe(listener: () => void) {
   };
 }
 
-function getSnapshot(): SizeUnit {
+function getSnapshot(): SizeUnit | null {
   return currentUnit;
 }
 
-// The server has no session, so it always renders EU. Reading the stored
-// choice happens after hydration (below), which keeps the first client render
-// identical to the server's.
-function getServerSnapshot(): SizeUnit {
+// The server has no session, so it renders the country default. Reading the
+// stored choice happens after hydration (below), which keeps the first client
+// render identical to the server's.
+function getServerSnapshot(): SizeUnit | null {
+  return null;
+}
+
+/**
+ * The scale a shopper sees before choosing one (28 Dec 2026): shoppers in the
+ * US and Canada read US sizes first, the UK reads UK sizes, everyone else EU.
+ * A US shopper shown "44 EU" first reads it as a parcel from abroad.
+ */
+function defaultUnitFor(country: string | null | undefined): SizeUnit {
+  const code = (country ?? '').toUpperCase();
+  if (code === 'US' || code === 'CA') return 'US_M';
+  if (code === 'GB') return 'UK_M';
   return 'EU';
 }
 
@@ -73,7 +87,13 @@ export function setSizeUnit(unit: SizeUnit) {
 }
 
 export function useSizeUnit(): SizeUnit {
-  const unit = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const chosen = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const root = useRouteLoaderData('root') as
+    | {buyerCountry?: string | null; selectedLocale?: {country?: string}}
+    | undefined;
+  const unit =
+    chosen ??
+    defaultUnitFor(root?.buyerCountry ?? root?.selectedLocale?.country);
 
   useEffect(() => {
     if (restored) return;
@@ -85,7 +105,7 @@ export function useSizeUnit(): SizeUnit {
         emit();
       }
     } catch {
-      // No stored preference to restore; EU stands.
+      // No stored preference to restore; the country default stands.
     }
   }, []);
 
@@ -95,7 +115,7 @@ export function useSizeUnit(): SizeUnit {
 type Region = 'EU' | 'US' | 'UK';
 
 const REGIONS: {code: Region; title: string}[] = [
-  {code: 'EU', title: 'European sizing — how we stock and ship'},
+  {code: 'EU', title: 'EU sizing'},
   {code: 'US', title: 'US sizing'},
   {code: 'UK', title: 'UK sizing'},
 ];

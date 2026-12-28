@@ -634,7 +634,7 @@ export const TR: Record<string, string> = {
   "Qty:": "Adet:",
   "Original:": "Orijinal:",
   "Size scale": "Beden sistemi",
-  "European sizing — how we stock and ship": "Avrupa bedenleri — stok ve gönderim bu bedenlerle",
+  "EU sizing": "AB bedenleri",
   "US men's sizing": "US erkek bedenleri",
   "US women's sizing": "US kadın bedenleri",
   "US kids' sizing (C and Y)": "US çocuk bedenleri (C ve Y)",

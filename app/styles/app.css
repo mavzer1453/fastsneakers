@@ -15296,3 +15296,94 @@ html.header-hidden .cart-page .cart-summary-page {
     color: rgba(255, 255, 255, 0.6);
   }
 }
+
+/* Product page size grid (28 Dec 2026) — tiles like Mera Fashion instead of
+   the dropdown. Shopper's scale big, the EU size small underneath. */
+.size-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.size-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 3.4rem;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #fff;
+  font-family: inherit;
+  line-height: 1.15;
+  color: var(--color-ink);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.size-tile-main {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.size-tile-sub,
+.size-tile-price {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.size-tile:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.size-tile:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.size-tile.is-selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.22);
+}
+
+.size-tile.is-selected .size-tile-sub,
+.size-tile.is-selected .size-tile-price {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.size-tile.is-unavailable {
+  color: var(--color-muted);
+  background: linear-gradient(
+      to top right,
+      transparent calc(50% - 1px),
+      var(--color-border),
+      transparent calc(50% + 1px)
+    )
+    #fff;
+}
+
+.size-tile:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .size-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .size-tile-main {
+    font-size: 0.88rem;
+  }
+}

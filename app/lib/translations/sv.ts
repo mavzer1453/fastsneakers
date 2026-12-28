@@ -634,7 +634,7 @@ export const SV: Record<string, string> = {
   "Qty:": "Antal:",
   "Original:": "Ordinarie:",
   "Size scale": "Storlekssystem",
-  "European sizing — how we stock and ship": "Europeiska storlekar – så lagerför och skickar vi",
+  "EU sizing": "EU-storlekar",
   "US men's sizing": "US-herrstorlekar",
   "US women's sizing": "US-damstorlekar",
   "US kids' sizing (C and Y)": "US-barnstorlekar (C och Y)",

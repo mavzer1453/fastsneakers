@@ -634,7 +634,7 @@ export const ES: Record<string, string> = {
   "Qty:": "Cant.:",
   "Original:": "Original:",
   "Size scale": "Sistema de tallas",
-  "European sizing — how we stock and ship": "Tallas europeas: así almacenamos y enviamos",
+  "EU sizing": "Tallas EU",
   "US men's sizing": "Tallas US de hombre",
   "US women's sizing": "Tallas US de mujer",
   "US kids' sizing (C and Y)": "Tallas US infantiles (C y Y)",
