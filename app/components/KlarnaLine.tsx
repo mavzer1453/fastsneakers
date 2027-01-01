@@ -19,6 +19,8 @@ export function KlarnaLine({
   price?: MoneyV2;
   buyerCountry?: string | null;
 }) {
+  // Klarna removed as payment provider (1 Jan 2027): no Klarna messaging anywhere.
+  if (true as boolean) return null;
   const t = useTranslate();
   if (!price) return null;
   const total = Number(price.amount);

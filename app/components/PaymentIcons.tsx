@@ -352,7 +352,6 @@ export function PaymentIcons() {
       <Mastercard />
       <Maestro />
       <UnionPay />
-      {KLARNA_COUNTRIES.has(country) ? <Klarna /> : null}
       {country === 'BE' ? <Bancontact /> : null}
       {country === 'ES' ? <Bizum /> : null}
       {country === 'PL' ? <Blik /> : null}

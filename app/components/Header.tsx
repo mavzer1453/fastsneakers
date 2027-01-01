@@ -386,7 +386,6 @@ function AnnouncementBar() {
       '{days}',
       String(SHOP.returnDays),
     )}`,
-    `💳 ${t('Pay in installments with Klarna at checkout')}`,
   ];
 
   // The promo entering or leaving changes the list length under the index.

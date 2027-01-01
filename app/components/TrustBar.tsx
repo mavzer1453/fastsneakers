@@ -32,8 +32,7 @@ export function CollectionTrustRow() {
   return (
     <div className="collection-trust">
       <p className="collection-trust-line">
-        {t('Free tracked shipping on every order')} · {returns} ·{' '}
-        {t('Klarna at checkout')}.
+        {t('Free tracked shipping on every order')} · {returns}.
       </p>
       <ul className="collection-trust-badges">
         <li>
@@ -77,7 +76,6 @@ export function TrustTicker() {
           ),
         ]
       : []),
-    t('Pay in installments with Klarna at checkout'),
   ];
   const track = (ariaHidden: boolean) => (
     <ul className="trust-ticker-track" aria-hidden={ariaHidden || undefined}>
@@ -139,7 +137,6 @@ export function CollectionOfferBar() {
       <span className="collection-offer-dot" aria-hidden="true" />
       <p className="collection-offer-text">
         {t('Free tracked shipping on all orders')} ·{' '}
-        {t('Pay later with Klarna')} ·{' '}
         <strong>{t('Every item brand new')}</strong>
       </p>
       <button
