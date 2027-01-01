@@ -82,12 +82,24 @@ function getGeoRedirectUrl(
 /**
  * Export a fetch handler in module format.
  */
+const BLOCKED_COUNTRIES = new Set(['RU']);
+
 export default {
   async fetch(
     request: Request,
     env: Env,
     executionContext: ExecutionContext,
   ): Promise<Response> {
+    // Countries we don't sell to whose traffic is bots (direct, desktop, ~0 s
+    // sessions, never an order) — answered with a tiny 403 before any rendering,
+    // so they don't pollute analytics or the Google tag audiences. (1 Jan 2027)
+    const buyerCountry = request.headers.get('oxygen-buyer-country');
+    if (buyerCountry && BLOCKED_COUNTRIES.has(buyerCountry.toUpperCase())) {
+      return new Response('Not available in your region.', {
+        status: 403,
+        headers: {'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store'},
+      });
+    }
     try {
       const hydrogenContext = await createHydrogenRouterContext(
         request,
